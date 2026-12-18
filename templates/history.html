@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Player History | HOLOLearn</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            background: #080810;
+            color: white;
+            font-family: Poppins, sans-serif;
+            padding: 30px 18px;
+        }
+        .container { max-width: 850px; margin: auto; }
+        .panel {
+            background: #14121d;
+            border: 1px solid #373047;
+            border-radius: 18px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+        input {
+            width: 100%;
+            padding: 13px;
+            background: #0c0b13;
+            color: white;
+            border: 1px solid #514364;
+            border-radius: 10px;
+            font: inherit;
+        }
+        button, .button {
+            display: inline-block;
+            border: 0;
+            border-radius: 10px;
+            padding: 12px 18px;
+            background: #c58cff;
+            color: #170d22;
+            font: inherit;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+        .muted { color: #aaa5b7; }
+        .attempt {
+            border-bottom: 1px solid #393344;
+            padding: 17px 0;
+        }
+        .attempt:last-child { border: 0; }
+        a { color: #d7a5ff; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <a href="/">← Home</a>
+    <h1>Player History</h1>
+    <p class="muted">Lihat perkembangan hasil kuis berdasarkan nama siswa.</p>
+
+    <div class="panel">
+        <form method="GET">
+            <label for="name">Nama siswa</label>
+            <input
+                id="name"
+                name="name"
+                value="{{ student_name }}"
+                placeholder="Masukkan nama siswa"
+                required
+            >
+            <button type="submit">Search History</button>
+        </form>
+    </div>
+
+    {% if student_name %}
+    <div class="panel">
+        <h2>Riwayat {{ student_name }}</h2>
+
+        {% if history %}
+            {% for item in history %}
+            <div class="attempt">
+                <strong>Percobaan #{{ item.id }}</strong>
+                <p>
+                    Nilai: {{ item.accuracy|round|int }}%
+                    · Benar: {{ item.correct_answers }}/{{ item.total_questions }}
+                </p>
+                <p class="muted">
+                    {{ item.created_at }}
+                    · Penguasaan: {{ item.mastery_level }}
+                </p>
+                <a href="{{ url_for('recommendation', name=student_name) }}">
+                    Lihat rekomendasi belajar
+                </a>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="muted">Belum ada riwayat untuk nama ini.</p>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>

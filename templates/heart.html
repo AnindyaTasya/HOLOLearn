@@ -1,0 +1,591 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Heart | HOLOLearn</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/heart.css') }}">
+
+    <script type="module"
+        src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js">
+    </script>
+</head>
+
+<body>
+
+<header class="topbar">
+    <a href="{{ url_for('learning_center') }}" class="back-link">
+        ← Kembali ke Learning Center
+    </a>
+    <a href="{{ url_for('home') }}" class="brand">HOLOLearn</a>
+</header>
+
+<main class="container">
+
+    <!-- HERO -->
+    <section class="hero">
+        <p class="eyebrow">LEARNING CENTER / HUMAN ANATOMY</p>
+        <h1>THE <span>HEART</span></h1>
+        <p class="hero-description">
+            Kenali struktur, fungsi, dan cara kerja jantung
+            sebagai pusat pemompaan darah dalam tubuh manusia.
+        </p>
+    </section>
+
+    <!-- 3D MODEL -->
+    <section class="model-section">
+        <div class="section-heading">
+            <p class="eyebrow">INTERACTIVE ANATOMY</p>
+            <h2>Jelajahi Jantung 3D</h2>
+            <p>
+                Putar dan perbesar model untuk mengamati bentuk jantung
+                dari berbagai sudut.
+            </p>
+        </div>
+
+        <div class="model-container">
+            <model-viewer
+                src="{{ url_for('static', filename='models/learning/heart.glb') }}"
+                alt="Model tiga dimensi anatomi jantung manusia"
+                camera-controls
+                auto-rotate
+                rotation-per-second="15deg"
+                interaction-prompt="none"
+                shadow-intensity="1"
+                exposure="1"
+                environment-image="neutral"
+                loading="eager">
+            </model-viewer>
+        </div>
+
+        <p class="model-note">
+            Gunakan mouse atau sentuhan untuk memutar model.
+            Gunakan scroll atau gerakan mencubit untuk memperbesar.
+        </p>
+    </section>
+
+    <!-- MATERI 1 -->
+    <section class="content-section">
+        <div class="section-heading">
+            <p class="eyebrow">01 / INTRODUCTION</p>
+            <h2>Mengenal Jantung</h2>
+        </div>
+
+        <div class="topic-card pastel-pink">
+            <h3>Apa itu jantung?</h3>
+            <p>
+                Jantung adalah organ berotot yang berfungsi memompa darah
+                ke seluruh tubuh. Jantung menjadi bagian utama sistem
+                kardiovaskular, yang juga melibatkan pembuluh darah dan darah.
+            </p>
+            <p>
+                Darah membawa oksigen dan nutrisi ke jaringan tubuh,
+                sekaligus membantu mengangkut karbon dioksida dan
+                zat sisa metabolisme untuk diproses atau dikeluarkan.
+            </p>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card pastel-purple">
+                <h3>Letak Jantung</h3>
+                <p>
+                    Jantung berada di rongga dada, di antara kedua paru-paru,
+                    di belakang tulang dada, dan sedikit ke kiri dari garis
+                    tengah tubuh.
+                </p>
+            </div>
+
+            <div class="info-card pastel-yellow">
+                <h3>Ukuran Jantung</h3>
+                <p>
+                    Ukurannya pada orang dewasa umumnya mendekati ukuran
+                    kepalan tangan, meskipun dapat berbeda antarindividu.
+                </p>
+            </div>
+
+            <div class="info-card pastel-mint">
+                <h3>Lapisan Pelindung</h3>
+                <p>
+                    Jantung dilindungi oleh perikardium, yaitu kantung
+                    yang mengelilingi jantung dan membantu mengurangi
+                    gesekan saat jantung bergerak.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MATERI 2 -->
+    <section class="content-section">
+        <div class="section-heading">
+            <p class="eyebrow">02 / EXTERNAL ANATOMY</p>
+            <h2>Anatomi Luar Jantung</h2>
+            <p>
+                Bagian luar jantung terhubung dengan pembuluh darah besar
+                yang membawa darah masuk dan keluar dari jantung.
+            </p>
+        </div>
+
+        <div class="image-card">
+            <img
+                src="{{ url_for('static', filename='models/learning/anatomi luar jantung.png') }}"
+                alt="Ilustrasi anatomi luar jantung">
+            <p class="image-caption">
+                Anatomi luar jantung dan pembuluh darah besar.
+            </p>
+        </div>
+
+        <div class="topic-card pastel-blue">
+            <h3>Bagian-bagian penting</h3>
+            <ul>
+                <li>
+                    <strong>Aorta:</strong>
+                    membawa darah kaya oksigen dari ventrikel kiri menuju tubuh.
+                </li>
+                <li>
+                    <strong>Vena kava:</strong>
+                    membawa darah dari tubuh menuju atrium kanan.
+                </li>
+                <li>
+                    <strong>Arteri pulmonalis:</strong>
+                    membawa darah dari ventrikel kanan menuju paru-paru.
+                </li>
+                <li>
+                    <strong>Vena pulmonalis:</strong>
+                    membawa darah kaya oksigen dari paru-paru menuju atrium kiri.
+                </li>
+                <li>
+                    <strong>Arteri koroner:</strong>
+                    memasok darah ke otot jantung.
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- MATERI 3 -->
+    <section class="content-section">
+        <div class="section-heading">
+            <p class="eyebrow">03 / INTERNAL ANATOMY</p>
+            <h2>Anatomi Dalam Jantung</h2>
+            <p>
+                Jantung memiliki empat ruang utama yang bekerja bersama
+                untuk menjaga aliran darah tetap teratur.
+            </p>
+        </div>
+
+        <div class="image-card">
+            <img
+                src="{{ url_for('static', filename='models/learning/anatomi dalam jantung.jpg') }}"
+                alt="Ilustrasi anatomi dalam jantung">
+            <p class="image-caption">
+                Potongan melintang jantung yang memperlihatkan ruang dan katup.
+            </p>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card pastel-pink">
+                <h3>1. Atrium Kanan</h3>
+                <p>
+                    Menerima darah miskin oksigen dari seluruh tubuh
+                    melalui vena kava.
+                </p>
+            </div>
+
+            <div class="info-card pastel-blue">
+                <h3>2. Ventrikel Kanan</h3>
+                <p>
+                    Memompa darah menuju paru-paru melalui arteri pulmonalis
+                    untuk pertukaran gas.
+                </p>
+            </div>
+
+            <div class="info-card pastel-purple">
+                <h3>3. Atrium Kiri</h3>
+                <p>
+                    Menerima darah kaya oksigen dari paru-paru
+                    melalui vena pulmonalis.
+                </p>
+            </div>
+
+            <div class="info-card pastel-yellow">
+                <h3>4. Ventrikel Kiri</h3>
+                <p>
+                    Memompa darah kaya oksigen ke seluruh tubuh
+                    melalui aorta. Dindingnya paling tebal di antara
+                    keempat ruang jantung.
+                </p>
+            </div>
+        </div>
+
+        <div class="topic-card pastel-mint">
+            <h3>Septum dan katup jantung</h3>
+            <p>
+                Septum merupakan dinding pemisah antara sisi kanan
+                dan kiri jantung. Katup jantung membantu menjaga
+                aliran darah agar bergerak satu arah.
+            </p>
+            <ul>
+                <li><strong>Katup trikuspid:</strong> antara atrium kanan dan ventrikel kanan.</li>
+                <li><strong>Katup pulmonal:</strong> antara ventrikel kanan dan arteri pulmonalis.</li>
+                <li><strong>Katup mitral:</strong> antara atrium kiri dan ventrikel kiri.</li>
+                <li><strong>Katup aorta:</strong> antara ventrikel kiri dan aorta.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- MATERI 4 -->
+    <section class="content-section">
+        <div class="section-heading">
+            <p class="eyebrow">04 / BLOOD CIRCULATION</p>
+            <h2>Jalur Sirkulasi Darah</h2>
+            <p>
+                Sisi kanan jantung mengalirkan darah ke paru-paru,
+                sedangkan sisi kiri mengalirkan darah ke seluruh tubuh.
+            </p>
+        </div>
+
+        <div class="image-card">
+            <img
+                src="{{ url_for('static', filename='models/learning/jalur sirkulasi darah.jpg') }}"
+                alt="Diagram jalur sirkulasi darah">
+            <p class="image-caption">
+                Jalur peredaran darah pulmonal dan sistemik.
+            </p>
+        </div>
+
+        <div class="topic-card pastel-blue">
+            <h3>Peredaran darah pulmonal (kecil)</h3>
+            <p>
+                Darah dari ventrikel kanan dipompa menuju paru-paru
+                melalui arteri pulmonalis. Di paru-paru, darah melepaskan
+                karbon dioksida dan mengambil oksigen, kemudian kembali
+                ke atrium kiri melalui vena pulmonalis.
+            </p>
+        </div>
+
+        <div class="topic-card pastel-pink">
+            <h3>Peredaran darah sistemik (besar)</h3>
+            <p>
+                Darah dari ventrikel kiri dipompa melalui aorta menuju
+                seluruh tubuh. Setelah oksigen dan nutrisi digunakan
+                oleh jaringan, darah kembali ke atrium kanan melalui
+                vena kava.
+            </p>
+        </div>
+
+        <div class="flow-box">
+            <h3>Urutan aliran darah</h3>
+            <ol>
+                <li>Seluruh tubuh</li>
+                <li>Vena kava</li>
+                <li>Atrium kanan</li>
+                <li>Katup trikuspid</li>
+                <li>Ventrikel kanan</li>
+                <li>Katup pulmonal</li>
+                <li>Arteri pulmonalis</li>
+                <li>Paru-paru</li>
+                <li>Vena pulmonalis</li>
+                <li>Atrium kiri</li>
+                <li>Katup mitral</li>
+                <li>Ventrikel kiri</li>
+                <li>Katup aorta</li>
+                <li>Aorta</li>
+                <li>Seluruh tubuh</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- MATERI 5 -->
+    <section class="content-section">
+        <div class="section-heading">
+            <p class="eyebrow">05 / CARDIAC CYCLE</p>
+            <h2>Siklus Kerja Jantung</h2>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card pastel-purple">
+                <h3>Diastol</h3>
+                <p>
+                    Fase relaksasi ketika ruang jantung terisi darah.
+                    Pada fase ini, otot jantung tidak sedang memompa
+                    darah keluar dari ventrikel.
+                </p>
+            </div>
+
+            <div class="info-card pastel-yellow">
+                <h3>Sistol</h3>
+                <p>
+                    Fase kontraksi ketika ventrikel memompa darah
+                    menuju paru-paru dan seluruh tubuh.
+                </p>
+            </div>
+        </div>
+
+        <div class="topic-card pastel-mint">
+            <h3>Bunyi jantung</h3>
+            <p>
+                Bunyi jantung normal yang sering disebut "lub-dub"
+                terutama berkaitan dengan penutupan katup jantung.
+                Bunyi pertama berhubungan dengan penutupan katup
+                mitral dan trikuspid, sedangkan bunyi kedua berhubungan
+                dengan penutupan katup aorta dan pulmonal.
+            </p>
+        </div>
+    </section>
+
+    <!-- MATERI 6 -->
+    <section class="content-section">
+        <div class="section-heading">
+            <p class="eyebrow">06 / ELECTRICAL CONDUCTION</p>
+            <h2>Sistem Listrik Jantung</h2>
+            <p>
+                Detak jantung diatur oleh impuls listrik yang menyebar
+                melalui jaringan penghantar khusus.
+            </p>
+        </div>
+
+        <div class="image-card">
+            <img
+                src="{{ url_for('static', filename='models/learning/sistem listrik jantung.jpg') }}"
+                alt="Diagram sistem konduksi listrik jantung">
+            <p class="image-caption">
+                Sistem penghantar impuls listrik pada jantung.
+            </p>
+        </div>
+
+        <div class="topic-card pastel-yellow">
+            <h3>Bagian sistem konduksi</h3>
+            <ul>
+                <li>
+                    <strong>SA node:</strong>
+                    pemicu impuls listrik normal yang mengawali detak jantung.
+                </li>
+                <li>
+                    <strong>AV node:</strong>
+                    memperlambat impuls sejenak sebelum diteruskan ke ventrikel.
+                </li>
+                <li>
+                    <strong>Bundle of His:</strong>
+                    menghantarkan impuls menuju cabang kanan dan kiri.
+                </li>
+                <li>
+                    <strong>Serabut Purkinje:</strong>
+                    menyebarkan impuls ke otot ventrikel agar berkontraksi.
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- MATERI 7 -->
+    <section class="content-section">
+        <div class="section-heading">
+            <p class="eyebrow">07 / CORONARY CIRCULATION</p>
+            <h2>Pembuluh Darah Koroner</h2>
+        </div>
+
+        <div class="image-card">
+            <img
+                src="{{ url_for('static', filename='models/learning/pembuluh darah koroner.jpg') }}"
+                alt="Anatomi pembuluh darah koroner">
+            <p class="image-caption">
+                Pembuluh darah yang memasok oksigen dan nutrisi ke otot jantung.
+            </p>
+        </div>
+
+        <div class="topic-card pastel-pink">
+            <h3>Mengapa pembuluh koroner penting?</h3>
+            <p>
+                Otot jantung membutuhkan oksigen dan nutrisi agar dapat
+                terus berkontraksi. Kebutuhan tersebut dipenuhi oleh
+                pembuluh darah koroner.
+            </p>
+            <p>
+                Jika aliran darah koroner terganggu, otot jantung dapat
+                kekurangan oksigen. Kondisi ini dapat menyebabkan
+                penyakit jantung koroner dan, jika terjadi sumbatan
+                akut, serangan jantung.
+            </p>
+        </div>
+    </section>
+
+    <!-- MATERI 8 -->
+    <section class="content-section">
+        <div class="section-heading">
+            <p class="eyebrow">08 / HEART HEALTH</p>
+            <h2>Kesehatan dan Gangguan Jantung</h2>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card pastel-blue">
+                <h3>Hipertensi</h3>
+                <p>
+                    Tekanan darah yang terus-menerus tinggi dan dapat
+                    meningkatkan beban kerja jantung.
+                </p>
+            </div>
+
+            <div class="info-card pastel-yellow">
+                <h3>Aterosklerosis</h3>
+                <p>
+                    Penumpukan plak pada dinding arteri yang dapat
+                    mempersempit aliran darah.
+                </p>
+            </div>
+
+            <div class="info-card pastel-pink">
+                <h3>Penyakit Jantung Koroner</h3>
+                <p>
+                    Gangguan aliran darah ke otot jantung akibat
+                    penyempitan atau sumbatan arteri koroner.
+                </p>
+            </div>
+
+            <div class="info-card pastel-purple">
+                <h3>Aritmia</h3>
+                <p>
+                    Gangguan pada irama atau frekuensi detak jantung.
+                </p>
+            </div>
+
+            <div class="info-card pastel-mint">
+                <h3>Gagal Jantung</h3>
+                <p>
+                    Kondisi ketika jantung tidak mampu memompa darah
+                    secara memadai untuk memenuhi kebutuhan tubuh.
+                </p>
+            </div>
+        </div>
+
+        <div class="topic-card pastel-yellow">
+            <h3>Menjaga kesehatan jantung</h3>
+            <ul>
+                <li>Melakukan aktivitas fisik secara teratur.</li>
+                <li>Mengonsumsi makanan bergizi seimbang.</li>
+                <li>Menghindari rokok dan paparan asap rokok.</li>
+                <li>Menjaga kualitas tidur.</li>
+                <li>Memantau tekanan darah dan faktor risiko kesehatan.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="quiz-section" id="heart-quiz">
+        <div class="section-heading">
+            <p class="eyebrow">KNOWLEDGE CHECK</p>
+            <h2>Uji Pemahamanmu</h2>
+            <p>
+                Jawab pertanyaan berikut untuk menguji pemahaman
+                tentang anatomi dan fungsi jantung.
+            </p>
+        </div>
+
+        <form id="heartQuiz">
+
+            <div class="question" data-answer="b">
+                <h3>1. Apa fungsi utama jantung?</h3>
+                <label><input type="radio" name="q1" value="a"> Menghasilkan oksigen</label>
+                <label><input type="radio" name="q1" value="b"> Memompa darah ke seluruh tubuh</label>
+                <label><input type="radio" name="q1" value="c"> Mencerna makanan</label>
+                <label><input type="radio" name="q1" value="d"> Menghasilkan hormon pencernaan</label>
+                <div class="explanation"
+                    data-correct="Jawaban benar. Jantung memompa darah untuk mengedarkan oksigen dan nutrisi ke jaringan tubuh."
+                    data-wrong="Jantung bukan penghasil oksigen. Fungsi utamanya adalah memompa darah ke paru-paru dan seluruh tubuh.">
+                </div>
+            </div>
+
+            <div class="question" data-answer="c">
+                <h3>2. Ruang jantung yang memompa darah menuju paru-paru adalah...</h3>
+                <label><input type="radio" name="q2" value="a"> Atrium kanan</label>
+                <label><input type="radio" name="q2" value="b"> Atrium kiri</label>
+                <label><input type="radio" name="q2" value="c"> Ventrikel kanan</label>
+                <label><input type="radio" name="q2" value="d"> Ventrikel kiri</label>
+                <div class="explanation"
+                    data-correct="Benar. Ventrikel kanan memompa darah menuju paru-paru melalui arteri pulmonalis."
+                    data-wrong="Ventrikel kanan adalah ruang yang memompa darah menuju paru-paru.">
+                </div>
+            </div>
+
+            <div class="question" data-answer="a">
+                <h3>3. Katup yang terletak di antara atrium kiri dan ventrikel kiri adalah...</h3>
+                <label><input type="radio" name="q3" value="a"> Katup mitral</label>
+                <label><input type="radio" name="q3" value="b"> Katup trikuspid</label>
+                <label><input type="radio" name="q3" value="c"> Katup pulmonal</label>
+                <label><input type="radio" name="q3" value="d"> Katup aorta</label>
+                <div class="explanation"
+                    data-correct="Tepat. Katup mitral atau bikuspid berada di antara atrium kiri dan ventrikel kiri."
+                    data-wrong="Katup mitral berada di antara atrium kiri dan ventrikel kiri.">
+                </div>
+            </div>
+
+            <div class="question" data-answer="d">
+                <h3>4. Bagian yang menjadi pemicu impuls listrik normal jantung adalah...</h3>
+                <label><input type="radio" name="q4" value="a"> Katup aorta</label>
+                <label><input type="radio" name="q4" value="b"> Septum</label>
+                <label><input type="radio" name="q4" value="c"> Vena kava</label>
+                <label><input type="radio" name="q4" value="d"> SA node</label>
+                <div class="explanation"
+                    data-correct="Benar. SA node merupakan pemicu impuls listrik normal yang memulai siklus detak jantung."
+                    data-wrong="SA node atau nodus sinoatrial merupakan pemicu impuls listrik normal jantung.">
+                </div>
+            </div>
+
+            <div class="question" data-answer="b">
+                <h3>5. Apa fungsi utama pembuluh darah koroner?</h3>
+                <label><input type="radio" name="q5" value="a"> Membawa darah ke paru-paru</label>
+                <label><input type="radio" name="q5" value="b"> Memasok darah ke otot jantung</label>
+                <label><input type="radio" name="q5" value="c"> Menghubungkan jantung dengan lambung</label>
+                <label><input type="radio" name="q5" value="d"> Mengatur katup jantung</label>
+                <div class="explanation"
+                    data-correct="Tepat. Pembuluh koroner memasok oksigen dan nutrisi ke otot jantung."
+                    data-wrong="Pembuluh darah koroner berfungsi memasok darah ke otot jantung sendiri.">
+                </div>
+            </div>
+
+            <button type="submit" class="submit-button">
+                KIRIM JAWABAN
+            </button>
+        </form>
+
+        <div id="quizResult" class="quiz-result" aria-live="polite"></div>
+    </section>
+
+    <!-- REFERENCES -->
+    <section class="references">
+        <p class="eyebrow">FURTHER READING</p>
+        <h2>Daftar Pustaka</h2>
+        <ol>
+            <li>
+                Hall, J. E., & Hall, M. E. (2021).
+                <em>Guyton and Hall Textbook of Medical Physiology</em>
+                (14th ed.). Elsevier.
+            </li>
+            <li>
+                Tortora, G. J., & Derrickson, B. (2017).
+                <em>Principles of Anatomy and Physiology</em>
+                (15th ed.). Wiley.
+            </li>
+            <li>
+                Betts, J. G., et al. (2022).
+                <em>Anatomy and Physiology 2e</em>. OpenStax.
+                <a href="https://openstax.org/details/books/anatomy-and-physiology-2e"
+                   target="_blank" rel="noopener">Baca sumber</a>.
+            </li>
+        </ol>
+        <p class="reference-note">
+            Ilustrasi digunakan sebagai media bantu pembelajaran anatomi.
+            Pastikan sumber dan lisensi setiap gambar dicatat sebelum
+            proyek dipublikasikan.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <p>HOLOLearn — Explore the Science Behind Yourself</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/heart.js') }}"></script>
+
+</body>
+</html>

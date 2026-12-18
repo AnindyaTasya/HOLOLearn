@@ -1,0 +1,508 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #08070c;
+    --surface: #171520;
+    --surface2: #211e2b;
+    --text: #f7f3fa;
+    --muted: #bcb4c7;
+    --pink: #f3b9d0;
+    --purple: #d9c9f1;
+    --yellow: #f5e5ad;
+    --mint: #bce7d5;
+    --blue: #c1dff0;
+    --peach: #f1c6b5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.8;
+    overflow-x: hidden;
+}
+
+.liver-navbar {
+    min-height: 70px;
+    padding: 16px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,.09);
+    background: #0c0a11;
+}
+
+.back-link {
+    color: var(--pink);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.navbar-brand {
+    color: var(--muted);
+    letter-spacing: 2px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.liver-hero {
+    text-align: center;
+    padding: 75px 20px 45px;
+    background: radial-gradient(ellipse at 50% 30%, rgba(194,133,157,.15), transparent 68%);
+}
+
+.eyebrow {
+    color: var(--mint);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    margin-bottom: 14px;
+}
+
+.liver-hero h1 {
+    font-size: clamp(36px, 6vw, 62px);
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.liver-hero h1 span,
+.section-heading h2 span {
+    color: var(--pink);
+}
+
+.hero-description {
+    max-width: 680px;
+    margin: 18px auto 25px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.hero-model {
+    width: min(100%, 540px);
+    height: 370px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 24px;
+    background: radial-gradient(circle, #28202f, #100e17 72%);
+    border: 1px solid rgba(255,255,255,.08);
+}
+
+.hero-model model-viewer {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    --poster-color: transparent;
+}
+
+.model-caption,
+.image-caption {
+    color: #968da1;
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+.liver-section {
+    width: min(1100px, 88%);
+    margin: 0 auto;
+    padding: 65px 0;
+}
+
+.section-heading {
+    margin-bottom: 28px;
+}
+
+.section-heading h2 {
+    font-size: clamp(25px, 4vw, 36px);
+    font-weight: 800;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.section-heading > p:last-child {
+    color: var(--muted);
+    font-size: 13px;
+    max-width: 720px;
+}
+
+.intro-card,
+.topic-card,
+.fact-card,
+.health-card,
+.references-card {
+    color: #292431;
+    border-radius: 17px;
+}
+
+.intro-card {
+    padding: 27px 30px;
+}
+
+.intro-card p {
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 12px;
+}
+
+.intro-card p:last-child {
+    margin-bottom: 0;
+}
+
+.fact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.fact-card {
+    padding: 23px;
+}
+
+.fact-number {
+    display: block;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.4;
+    margin-bottom: 10px;
+    font-variant-numeric: tabular-nums;
+}
+
+.fact-card h3,
+.topic-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 9px;
+    line-height: 1.5;
+}
+
+.fact-card p,
+.topic-card p {
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.image-content {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.image-content img {
+    display: block;
+    width: 100%;
+    max-height: 520px;
+    object-fit: contain;
+    border-radius: 18px;
+    background: #f6f3f7;
+    padding: 12px;
+}
+
+.topic-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+    margin-top: 25px;
+}
+
+.topic-card {
+    padding: 23px 25px;
+    transition: transform .2s ease;
+}
+
+.topic-card:hover,
+.fact-card:hover {
+    transform: translateY(-3px);
+}
+
+.pastel-pink {
+    background: var(--pink);
+}
+
+.pastel-purple {
+    background: var(--purple);
+}
+
+.pastel-yellow {
+    background: var(--yellow);
+}
+
+.pastel-mint {
+    background: var(--mint);
+}
+
+.pastel-blue {
+    background: var(--blue);
+}
+
+.pastel-peach {
+    background: var(--peach);
+}
+
+.info-note {
+    margin-top: 22px;
+    padding: 22px 25px;
+    border-radius: 14px;
+    background: #211e2b;
+    border-left: 4px solid var(--mint);
+    color: #d9d1e2;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.process-list {
+    display: grid;
+    gap: 14px;
+    margin-top: 25px;
+}
+
+.process-item {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    border-radius: 15px;
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,.08);
+}
+
+.process-number {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--pink);
+    color: #292431;
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.process-item h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.process-item p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.health-card,
+.references-card {
+    padding: 28px 32px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid rgba(255,255,255,.08);
+}
+
+.health-card ul {
+    padding-left: 22px;
+}
+
+.health-card li {
+    color: #d9d1e2;
+    font-size: 13px;
+    line-height: 2.1;
+    padding-left: 5px;
+    margin-bottom: 5px;
+}
+
+.quiz-panel {
+    padding: 30px;
+    border-radius: 20px;
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,.09);
+}
+
+.question {
+    padding: 23px 0;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.question h3 {
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 16px;
+    font-weight: 700;
+}
+
+.question label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    color: #d2cadc;
+    font-size: 13px;
+    line-height: 1.8;
+    cursor: pointer;
+}
+
+.question input {
+    margin-top: 7px;
+    accent-color: #e9aeca;
+    flex-shrink: 0;
+}
+
+.quiz-button {
+    margin-top: 27px;
+    padding: 14px 27px;
+    border: none;
+    border-radius: 30px;
+    background: var(--pink);
+    color: #241c29;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: .5px;
+    cursor: pointer;
+    transition: transform .2s ease;
+}
+
+.quiz-button:hover {
+    transform: translateY(-2px);
+}
+
+.quiz-result {
+    margin-top: 25px;
+    line-height: 1.8;
+}
+
+.score-card {
+    padding: 24px;
+    text-align: center;
+    border-radius: 15px;
+    background: #211e2b;
+}
+
+.score-number {
+    color: var(--pink);
+    font-size: 43px;
+    font-weight: 800;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+}
+
+.score-percent {
+    color: var(--mint);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.score-message {
+    color: #e3dbe9;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.question-feedback {
+    margin-top: 15px;
+    padding: 17px 20px;
+    border-radius: 12px;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.question-feedback strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.feedback-correct {
+    background: rgba(123,199,159,.12);
+    border-left: 4px solid #8bd2ad;
+    color: #c9ebd8;
+}
+
+.feedback-wrong {
+    background: rgba(243,185,208,.12);
+    border-left: 4px solid var(--pink);
+    color: #f3d5e0;
+}
+
+.feedback-unanswered {
+    background: rgba(245,229,173,.12);
+    border-left: 4px solid var(--yellow);
+    color: #f4e8bd;
+}
+
+.answer-correct {
+    color: #9fe0ba !important;
+    font-weight: 700;
+}
+
+.answer-wrong {
+    color: #f0a8bc !important;
+}
+
+.references-card ol {
+    padding-left: 22px;
+}
+
+.references-card li {
+    color: #d6cede;
+    font-size: 12px;
+    line-height: 2;
+    padding-left: 5px;
+    margin-bottom: 12px;
+}
+
+.reference-note {
+    color: #9f95aa;
+    font-size: 11px;
+    margin-top: 20px;
+}
+
+.liver-footer {
+    padding: 25px 15px;
+    border-top: 1px solid rgba(255,255,255,.09);
+    text-align: center;
+    color: #92889d;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 700px) {
+    .liver-section {
+        width: 90%;
+        padding: 45px 0;
+    }
+
+    .fact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topic-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-model {
+        height: 290px;
+    }
+
+    .quiz-panel {
+        padding: 20px;
+    }
+
+    .process-item {
+        gap: 13px;
+        padding: 16px;
+    }
+
+    .health-card,
+    .references-card {
+        padding: 22px;
+    }
+}

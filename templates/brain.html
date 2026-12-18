@@ -1,0 +1,589 @@
+
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Learning | HoloLearn</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/brain.css') }}">
+
+    <script type="module"
+        src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js">
+    </script>
+</head>
+
+<body>
+    <header class="topbar">
+        <!-- FIX: gunakan alamat langsung, bukan url_for('learning') -->
+        <a href="/learning" class="back-link">← Learning Center</a>
+        <span class="topbar-brand">HOLOLEARN</span>
+    </header>
+
+    <main>
+        <section class="hero">
+            <p class="eyebrow">LEARNING MODULE 01 · HUMAN NERVOUS SYSTEM</p>
+            <h1>THE <span>BRAIN</span></h1>
+            <p class="hero-description">
+                Explore the structure, functions, and fascinating processes
+                of the human brain — the control center of your body.
+            </p>
+        </section>
+
+        <section class="model-section">
+            <div class="section-heading">
+                <p class="eyebrow">01 · GET TO KNOW THE BRAIN</p>
+                <h2>Meet Your <span>Brain</span></h2>
+                <p>
+                    Otak merupakan bagian utama sistem saraf pusat yang menerima,
+                    mengolah, dan mengirimkan informasi untuk mengatur aktivitas tubuh.
+                </p>
+            </div>
+
+            <div class="model-panel">
+                <model-viewer
+                    src="{{ url_for('static', filename='models/learning/brain.glb') }}"
+                    alt="Model tiga dimensi otak manusia"
+                    camera-controls
+                    auto-rotate
+                    rotation-per-second="15deg"
+                    shadow-intensity="1"
+                    exposure="1"
+                    environment-image="neutral"
+                    interaction-prompt="auto">
+                </model-viewer>
+                <div class="model-caption">
+                    <span class="live-dot"></span>
+                    3D BRAIN MODEL · DRAG TO ROTATE · SCROLL TO ZOOM
+                </div>
+            </div>
+
+       <div class="fact-grid">
+    <article class="fact-card fact-pink">
+        <span class="fact-number">1.3–1.4 kg</span>
+        <h3>Average Adult Brain</h3>
+        <p>Berat otak orang dewasa umumnya berada pada kisaran tersebut.</p>
+    </article>
+
+    <article class="fact-card fact-purple">
+        <span class="fact-number">86 billion</span>
+        <h3>Neurons</h3>
+        <p>Otak manusia diperkirakan memiliki sekitar 86 miliar neuron.</p>
+    </article>
+
+    <article class="fact-card fact-yellow">
+        <span class="fact-number">24/7</span>
+        <h3>Always Active</h3>
+        <p>Otak tetap aktif saat tidur dan mengatur berbagai fungsi tubuh.</p>
+    </article>
+</div>
+        </section>
+
+        <section class="content-section">
+            <div class="section-heading">
+                <p class="eyebrow">02 · BASIC ANATOMY</p>
+                <h2>How Is The Brain <span>Organized?</span></h2>
+                <p>
+                    Secara anatomi, otak dapat dipahami melalui beberapa struktur
+                    utama yang bekerja sebagai satu kesatuan.
+                </p>
+            </div>
+
+            <div class="topic-grid">
+                <article class="topic-card pastel-pink">
+                    <span class="topic-tag">CEREBRUM</span>
+                    <h3>Otak Besar</h3>
+                    <p>
+                        Cerebrum merupakan bagian terbesar otak. Bagian ini
+                        berperan dalam pemikiran, persepsi sensorik, bahasa,
+                        memori, emosi, dan gerakan sadar.
+                    </p>
+                    <ul>
+                        <li>Terdiri dari dua hemisfer: kiri dan kanan.</li>
+                        <li>Permukaannya memiliki lipatan gyri dan celah sulci.</li>
+                        <li>Lapisan luarnya disebut cerebral cortex.</li>
+                    </ul>
+                </article>
+
+                <article class="topic-card pastel-blue">
+                    <span class="topic-tag">CEREBELLUM</span>
+                    <h3>Otak Kecil</h3>
+                    <p>
+                        Cerebellum terletak di bagian belakang bawah otak.
+                        Struktur ini membantu koordinasi gerakan, keseimbangan,
+                        postur, dan pembelajaran motorik.
+                    </p>
+                    <ul>
+                        <li>Membantu gerakan menjadi lebih presisi.</li>
+                        <li>Berperan dalam menjaga keseimbangan tubuh.</li>
+                        <li>Membantu penyesuaian gerakan berdasarkan pengalaman.</li>
+                    </ul>
+                </article>
+
+                <article class="topic-card pastel-yellow">
+                    <span class="topic-tag">BRAINSTEM</span>
+                    <h3>Batang Otak</h3>
+                    <p>
+                        Brainstem menghubungkan otak dengan sumsum tulang belakang.
+                        Struktur ini berperan dalam fungsi otomatis yang penting
+                        untuk mempertahankan kehidupan.
+                    </p>
+                    <ul>
+                        <li>Terdiri dari midbrain, pons, dan medulla oblongata.</li>
+                        <li>Berperan dalam pengaturan pernapasan dan denyut jantung.</li>
+                        <li>Menjadi jalur komunikasi antara otak dan tubuh.</li>
+                    </ul>
+                </article>
+
+                <article class="topic-card pastel-mint">
+                    <span class="topic-tag">DIENCEPHALON</span>
+                    <h3>Thalamus & Hypothalamus</h3>
+                    <p>
+                        Diencephalon berada di bagian dalam otak. Thalamus
+                        membantu meneruskan sebagian besar informasi sensorik
+                        menuju korteks, sedangkan hypothalamus membantu mengatur
+                        homeostasis.
+                    </p>
+                    <ul>
+                        <li>Thalamus berperan sebagai pusat relay sensorik.</li>
+                        <li>Hypothalamus mengatur suhu tubuh dan rasa lapar.</li>
+                        <li>Hypothalamus berhubungan dengan sistem endokrin.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="lobes-section">
+            <div class="section-heading">
+                <p class="eyebrow">03 · CEREBRAL LOBES</p>
+                <h2>Explore The <span>Lobes</span></h2>
+                <p>
+                    Cerebral cortex pada cerebrum dibagi menjadi beberapa lobus.
+                    Setiap lobus memiliki fungsi yang saling berkaitan.
+                    Pilih warna untuk mempelajari area tersebut.
+                </p>
+            </div>
+
+            <div class="lobe-model-panel">
+                <model-viewer
+                    src="{{ url_for('static', filename='models/learning/brainlobes.glb') }}"
+                    alt="Model anatomi lobus otak"
+                    camera-controls
+                    auto-rotate
+                    rotation-per-second="12deg"
+                    shadow-intensity="1"
+                    exposure="1"
+                    environment-image="neutral">
+                </model-viewer>
+                <p class="model-caption">
+                    BRAIN LOBES MODEL · ROTATE TO EXPLORE
+                </p>
+            </div>
+
+            <div class="lobe-legend">
+                <div class="legend-item">
+                    <span class="legend-dot lobe-frontal"></span>
+                    Frontal
+                </div>
+                <div class="legend-item">
+                    <span class="legend-dot lobe-parietal"></span>
+                    Parietal
+                </div>
+                <div class="legend-item">
+                    <span class="legend-dot lobe-temporal"></span>
+                    Temporal
+                </div>
+                <div class="legend-item">
+                    <span class="legend-dot lobe-occipital"></span>
+                    Occipital
+                </div>
+                <div class="legend-item">
+                    <span class="legend-dot lobe-insula"></span>
+                    Insula
+                </div>
+            </div>
+
+            <div class="lobe-grid">
+                <article class="lobe-card frontal-card">
+                    <div class="lobe-card-top">
+                        <span class="lobe-index">01</span>
+                        <span class="lobe-color-label">PASTEL PINK</span>
+                    </div>
+                    <h3>Frontal Lobe</h3>
+                    <p class="lobe-location">📍 Bagian depan cerebrum</p>
+                    <p>
+                        Lobus frontal berperan penting dalam fungsi eksekutif,
+                        pengambilan keputusan, perencanaan, kontrol perilaku,
+                        kepribadian, dan produksi bicara.
+                    </p>
+                    <h4>Major Functions</h4>
+                    <ul>
+                        <li><b>Executive function:</b> merencanakan dan menentukan keputusan.</li>
+                        <li><b>Motor control:</b> mengendalikan gerakan sadar melalui primary motor cortex.</li>
+                        <li><b>Speech production:</b> area Broca, pada kebanyakan orang di hemisfer kiri, berperan dalam produksi bahasa.</li>
+                        <li><b>Behavior:</b> membantu mengatur impuls dan perilaku sosial.</li>
+                    </ul>
+                    <div class="example-box">
+                        <b>In everyday life</b>
+                        <p>
+                            Saat kamu menyusun jadwal belajar, memutuskan
+                            sesuatu, atau menggerakkan tangan untuk menulis,
+                            lobus frontal ikut berperan.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="lobe-card parietal-card">
+                    <div class="lobe-card-top">
+                        <span class="lobe-index">02</span>
+                        <span class="lobe-color-label">PASTEL BLUE</span>
+                    </div>
+                    <h3>Parietal Lobe</h3>
+                    <p class="lobe-location">📍 Bagian atas-tengah cerebrum</p>
+                    <p>
+                        Lobus parietal mengolah informasi sensorik dari tubuh
+                        dan membantu kita memahami posisi tubuh serta hubungan
+                        ruang di sekitar.
+                    </p>
+                    <h4>Major Functions</h4>
+                    <ul>
+                        <li><b>Somatosensation:</b> memproses sentuhan, tekanan, suhu, dan nyeri.</li>
+                        <li><b>Body awareness:</b> membantu mengenali posisi bagian tubuh.</li>
+                        <li><b>Spatial processing:</b> memahami jarak dan orientasi ruang.</li>
+                        <li><b>Sensor integration:</b> menggabungkan informasi dari berbagai indra.</li>
+                    </ul>
+                    <div class="example-box">
+                        <b>In everyday life</b>
+                        <p>
+                            Ketika kamu menyentuh benda panas, merasakan
+                            teksturnya, atau meraih gelas tanpa harus terus
+                            melihat tanganmu, lobus parietal ikut bekerja.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="lobe-card temporal-card">
+                    <div class="lobe-card-top">
+                        <span class="lobe-index">03</span>
+                        <span class="lobe-color-label">PASTEL YELLOW</span>
+                    </div>
+                    <h3>Temporal Lobe</h3>
+                    <p class="lobe-location">📍 Bagian samping cerebrum</p>
+                    <p>
+                        Lobus temporal berperan dalam pemrosesan suara,
+                        pemahaman bahasa, pembentukan memori, dan pengenalan
+                        objek maupun wajah.
+                    </p>
+                    <h4>Major Functions</h4>
+                    <ul>
+                        <li><b>Auditory processing:</b> mengolah informasi suara.</li>
+                        <li><b>Language comprehension:</b> area Wernicke pada jaringan bahasa yang dominan berperan dalam pemahaman bahasa.</li>
+                        <li><b>Memory:</b> hippocampus yang berada di bagian medial temporal lobe penting untuk pembentukan memori baru.</li>
+                        <li><b>Emotion:</b> amygdala berperan dalam pemrosesan emosi, termasuk rasa takut.</li>
+                    </ul>
+                    <div class="example-box">
+                        <b>In everyday life</b>
+                        <p>
+                            Saat kamu mendengarkan musik, memahami percakapan,
+                            atau mengingat pengalaman bersama teman, lobus
+                            temporal ikut berperan.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="lobe-card occipital-card">
+                    <div class="lobe-card-top">
+                        <span class="lobe-index">04</span>
+                        <span class="lobe-color-label">PASTEL MINT</span>
+                    </div>
+                    <h3>Occipital Lobe</h3>
+                    <p class="lobe-location">📍 Bagian paling belakang cerebrum</p>
+                    <p>
+                        Lobus oksipital merupakan pusat utama pemrosesan visual.
+                        Bagian ini membantu otak mengolah informasi yang diterima
+                        dari mata.
+                    </p>
+                    <h4>Major Functions</h4>
+                    <ul>
+                        <li><b>Visual processing:</b> memproses informasi visual.</li>
+                        <li><b>Color perception:</b> membantu mengenali warna.</li>
+                        <li><b>Shape recognition:</b> membantu mengenali bentuk dan pola.</li>
+                        <li><b>Visual interpretation:</b> bekerja bersama area otak lain untuk memahami apa yang dilihat.</li>
+                    </ul>
+                    <div class="example-box">
+                        <b>In everyday life</b>
+                        <p>
+                            Ketika kamu membaca tulisan di layar, mengenali
+                            warna, atau melihat wajah seseorang, lobus
+                            oksipital memproses informasi visual tersebut.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="lobe-card insula-card">
+                    <div class="lobe-card-top">
+                        <span class="lobe-index">05</span>
+                        <span class="lobe-color-label">PASTEL LAVENDER</span>
+                    </div>
+                    <h3>Insula</h3>
+                    <p class="lobe-location">📍 Tersembunyi jauh di dalam lateral sulcus</p>
+                    <p>
+                        Insula atau insular cortex terletak di bagian dalam
+                        cerebrum dan tertutup oleh bagian korteks di sekitarnya.
+                        Insula berperan dalam mengintegrasikan sensasi dari
+                        dalam tubuh dan pengalaman emosional.
+                    </p>
+                    <h4>Major Functions</h4>
+                    <ul>
+                        <li><b>Interoception:</b> membantu menyadari kondisi internal tubuh.</li>
+                        <li><b>Taste:</b> berperan dalam pemrosesan rasa.</li>
+                        <li><b>Emotion:</b> terlibat dalam pengalaman emosi.</li>
+                        <li><b>Body awareness:</b> membantu memproses sensasi seperti mual dan detak jantung.</li>
+                    </ul>
+                    <div class="example-box">
+                        <b>In everyday life</b>
+                        <p>
+                            Saat kamu menyadari jantung berdebar karena gugup,
+                            merasa mual, atau merasakan makanan, insula dapat
+                            terlibat dalam pemrosesan sensasi tersebut.
+                        </p>
+                    </div>
+                </article>
+            </div>
+
+            <p class="small-note">
+                Note: Insula merupakan lobus korteks yang tersembunyi dan tidak
+                selalu tampak pada model permukaan otak. Pembagian warna pada
+                legenda adalah panduan belajar, bukan warna biologis asli jaringan otak.
+            </p>
+        </section>
+
+        <section class="content-section">
+            <div class="section-heading">
+                <p class="eyebrow">04 · HOW THE BRAIN COMMUNICATES</p>
+                <h2>Neurons & <span>Synapses</span></h2>
+                <p>
+                    Otak dapat bekerja karena miliaran neuron saling mengirimkan
+                    informasi melalui sinyal listrik dan kimia.
+                </p>
+            </div>
+
+            <div class="topic-grid">
+                <article class="topic-card pastel-purple">
+                    <h3>Neuron</h3>
+                    <p>
+                        Neuron adalah sel saraf yang menerima, memproses, dan
+                        mengirimkan informasi. Neuron memiliki dendrit, badan
+                        sel (soma), dan akson.
+                    </p>
+                </article>
+
+                <article class="topic-card pastel-pink">
+                    <h3>Dendrites & Axon</h3>
+                    <p>
+                        Dendrit menerima sinyal dari sel lain. Akson membawa
+                        impuls menjauhi badan sel menuju neuron atau sel target.
+                    </p>
+                </article>
+
+                <article class="topic-card pastel-blue">
+                    <h3>Synapse</h3>
+                    <p>
+                        Sinaps adalah tempat komunikasi antara neuron dengan
+                        sel lain. Sinyal dapat diteruskan menggunakan
+                        neurotransmitter pada sinaps kimia.
+                    </p>
+                </article>
+
+                <article class="topic-card pastel-yellow">
+                    <h3>Neurotransmitters</h3>
+                    <p>
+                        Neurotransmitter adalah zat kimia pembawa pesan.
+                        Contohnya dopamine, serotonin, acetylcholine, dan
+                        glutamate yang memiliki peran berbeda dalam sistem saraf.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="section-heading">
+                <p class="eyebrow">05 · MEMORY & LEARNING</p>
+                <h2>How Do We <span>Learn?</span></h2>
+                <p>
+                    Belajar melibatkan perubahan pada koneksi antarneuron.
+                    Perubahan ini merupakan bagian dari neuroplasticity.
+                </p>
+            </div>
+
+            <div class="wide-card pastel-lavender">
+                <h3>Neuroplasticity</h3>
+                <p>
+                    Neuroplasticity adalah kemampuan sistem saraf untuk
+                    berubah dan beradaptasi sebagai respons terhadap pengalaman,
+                    pembelajaran, lingkungan, maupun cedera. Perubahan dapat
+                    melibatkan kekuatan koneksi sinaptik dan reorganisasi
+                    jaringan saraf.
+                </p>
+            </div>
+
+            <div class="topic-grid">
+                <article class="topic-card pastel-pink">
+                    <h3>Memory Formation</h3>
+                    <p>
+                        Hippocampus berperan penting dalam pembentukan memori
+                        deklaratif baru. Informasi kemudian dapat mengalami
+                        konsolidasi dan tersimpan dalam jaringan otak yang lebih luas.
+                    </p>
+                </article>
+
+                <article class="topic-card pastel-blue">
+                    <h3>Emotions & Learning</h3>
+                    <p>
+                        Emosi dapat memengaruhi perhatian dan proses mengingat.
+                        Amygdala membantu memproses informasi emosional dan
+                        berinteraksi dengan sistem memori.
+                    </p>
+                </article>
+
+                <article class="topic-card pastel-mint">
+                    <h3>Sleep & Memory</h3>
+                    <p>
+                        Tidur mendukung berbagai proses pemulihan dan konsolidasi
+                        memori. Karena itu, tidur cukup merupakan bagian penting
+                        dari kebiasaan belajar yang sehat.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="section-heading">
+                <p class="eyebrow">06 · KEEP YOUR BRAIN HEALTHY</p>
+                <h2>Take Care of Your <span>Brain</span></h2>
+            </div>
+
+            <div class="health-grid">
+                <article class="health-card pastel-mint">
+                    <span>01</span>
+                    <h3>Get Enough Sleep</h3>
+                    <p>Tidur cukup membantu fungsi kognitif dan kesehatan otak.</p>
+                </article>
+                <article class="health-card pastel-blue">
+                    <span>02</span>
+                    <h3>Stay Physically Active</h3>
+                    <p>Aktivitas fisik mendukung kesehatan tubuh dan otak.</p>
+                </article>
+                <article class="health-card pastel-yellow">
+                    <span>03</span>
+                    <h3>Eat Balanced Meals</h3>
+                    <p>Pola makan seimbang mendukung kebutuhan nutrisi tubuh.</p>
+                </article>
+                <article class="health-card pastel-pink">
+                    <span>04</span>
+                    <h3>Keep Learning</h3>
+                    <p>Aktivitas mental dan pengalaman baru melatih kemampuan kognitif.</p>
+                </article>
+            </div>
+        </section>
+
+        
+<section class="content-section">
+    <div class="section-heading">
+        <p class="eyebrow">07 · UJI PEMAHAMAN</p>
+        <h2>Kuis <span>Otak</span></h2>
+        <p>Uji pemahamanmu tentang struktur dan fungsi otak.</p>
+    </div>
+
+    <div class="quiz-panel">
+        <form id="brainQuiz">
+
+            <div class="question">
+                <h3>1. Lobus otak manakah yang berperan utama dalam memproses informasi visual?</h3>
+                <label><input type="radio" name="q1" value="a"> Lobus frontal</label>
+                <label><input type="radio" name="q1" value="b"> Lobus oksipital</label>
+                <label><input type="radio" name="q1" value="c"> Lobus temporal</label>
+            </div>
+
+            <div class="question">
+                <h3>2. Struktur otak manakah yang berperan penting dalam pembentukan memori baru?</h3>
+                <label><input type="radio" name="q2" value="a"> Hippocampus</label>
+                <label><input type="radio" name="q2" value="b"> Cerebellum</label>
+                <label><input type="radio" name="q2" value="c"> Medulla oblongata</label>
+            </div>
+
+            <div class="question">
+                <h3>3. Apa fungsi utama lobus parietal?</h3>
+                <label><input type="radio" name="q3" value="a"> Mengolah informasi sensorik tubuh</label>
+                <label><input type="radio" name="q3" value="b"> Menghasilkan sel darah</label>
+                <label><input type="radio" name="q3" value="c"> Mengatur penglihatan saja</label>
+            </div>
+
+            <div class="question">
+                <h3>4. Bagian otak manakah yang membantu mengatur keseimbangan dan koordinasi gerakan?</h3>
+                <label><input type="radio" name="q4" value="a"> Thalamus</label>
+                <label><input type="radio" name="q4" value="b"> Cerebellum</label>
+                <label><input type="radio" name="q4" value="c"> Amygdala</label>
+            </div>
+
+            <div class="question">
+                <h3>5. Apa yang dimaksud dengan neuroplastisitas?</h3>
+                <label><input type="radio" name="q5" value="a"> Kemampuan otak untuk berubah dan beradaptasi</label>
+                <label><input type="radio" name="q5" value="b"> Proses pembentukan sel darah</label>
+                <label><input type="radio" name="q5" value="c"> Ketidakmampuan otak membentuk memori</label>
+            </div>
+
+            <button type="submit" class="quiz-button">
+                KIRIM JAWABAN
+            </button>
+
+            <p id="quizResult" class="quiz-result" aria-live="polite"></p>
+        </form>
+    </div>
+</section>
+
+
+        <section class="references-section">
+            <p class="eyebrow">08 · FURTHER READING</p>
+            <h2>References & <span>Bibliography</span></h2>
+            <ol>
+                <li>
+                    Standring, S. (Ed.). (2021).
+                    <i>Gray's Anatomy: The Anatomical Basis of Clinical Practice</i>
+                    (42nd ed.). Elsevier.
+                </li>
+                <li>
+                    Kandel, E. R., Koester, J. D., Mack, S. H., & Siegelbaum, S. A. (Eds.).
+                    (2021). <i>Principles of Neural Science</i> (6th ed.). McGraw Hill.
+                </li>
+                <li>
+                    OpenStax. (2022).
+                    <i>Anatomy and Physiology 2e</i>. Rice University.
+                    <a href="https://openstax.org/details/books/anatomy-and-physiology-2e" target="_blank" rel="noopener">
+                        Read online
+                    </a>.
+                </li>
+                <li>
+                    National Institute of Neurological Disorders and Stroke (NINDS).
+                    <i>Brain Basics: Know Your Brain</i>.
+                    <a href="https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-know-your-brain" target="_blank" rel="noopener">
+                        Read online
+                    </a>.
+                </li>
+            </ol>
+            <p class="reference-note">
+                Daftar pustaka ini merupakan referensi tambahan untuk materi
+                pembelajaran. Tambahkan juga data bibliografi buku yang kamu
+                unggah setelah judul, penulis, edisi, dan tahun terbitnya diverifikasi.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>HOLOLEARN · EXPLORE THE SCIENCE BEHIND YOURSELF</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/brain.js') }}"></script>
+</body>
+</html>

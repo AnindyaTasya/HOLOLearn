@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz Results | HOLOLearn</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 35px 18px;
+            background: #080810;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .panel {
+            padding: 28px;
+            margin-bottom: 22px;
+            border: 1px solid #373047;
+            border-radius: 20px;
+            background: #14121d;
+        }
+
+        .score {
+            font-size: 58px;
+            font-weight: 800;
+            color: #d7a5ff;
+        }
+
+        .muted {
+            color: #aaa5b7;
+        }
+
+        .organ-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 16px 0 7px;
+        }
+
+        .bar {
+            height: 9px;
+            border-radius: 20px;
+            background: #30283d;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: #c58cff;
+            border-radius: 20px;
+            width: 0%;
+        }
+
+        .answer {
+            padding: 20px;
+            margin: 16px 0;
+            border-radius: 14px;
+            background: #201d2a;
+        }
+
+        .correct {
+            border-left: 4px solid #71d6a1;
+        }
+
+        .wrong {
+            border-left: 4px solid #ff899d;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 18px;
+            margin: 5px;
+            border-radius: 10px;
+            background: #c58cff;
+            color: #170d22;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .button.secondary {
+            background: #30283d;
+            color: white;
+        }
+
+        h1 {
+            font-size: 30px;
+        }
+
+        h2 {
+            font-size: 21px;
+        }
+
+        .mastery {
+            font-size: 24px;
+            font-weight: 700;
+            color: #d7a5ff;
+        }
+
+        @media(max-width: 520px) {
+            .panel {
+                padding: 21px;
+            }
+
+            .score {
+                font-size: 46px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="panel">
+
+        <p class="muted">HOLOLearn / Assessment Completed</p>
+
+        <h1>Quiz Completed!</h1>
+
+        <div class="score">
+            {{ result.attempt.accuracy|round|int }}%
+        </div>
+
+        <p>
+            {{ result.attempt.student_name }},
+            kamu menjawab benar
+            <strong>{{ result.attempt.correct_answers }}</strong>
+            dari
+            <strong>{{ result.attempt.total_questions }}</strong>
+            soal.
+        </p>
+
+        <p class="muted">
+            Durasi:
+            {{ (duration // 60)|int }} menit
+            {{ (duration % 60)|int }} detik
+        </p>
+
+    </div>
+
+
+    <!-- FUZZY LOGIC -->
+
+    <div class="panel">
+
+        <h2>Fuzzy Logic Analysis</h2>
+
+        <p class="muted">
+            Analisis tingkat penguasaan materi berdasarkan hasil kuis.
+        </p>
+
+        <div class="mastery">
+            {{ fuzzy.level }}
+        </div>
+
+        <div class="score">
+            {{ fuzzy.score }}
+        </div>
+
+        <p class="muted">
+            Skor penguasaan hasil defuzzifikasi (0–100).
+        </p>
+
+        <p>
+            Akurasi: {{ fuzzy.accuracy }}%
+        </p>
+
+        <p>
+            Efisiensi waktu: {{ fuzzy.time_efficiency }}%
+        </p>
+
+        {% if fuzzy.consistency_available %}
+
+            <p>
+                Konsistensi: {{ fuzzy.consistency }}%
+            </p>
+
+        {% else %}
+
+            <p class="muted">
+                Konsistensi belum dapat dihitung karena
+                belum terdapat riwayat percobaan sebelumnya.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ORGAN PERFORMANCE -->
+
+    <div class="panel">
+
+        <h2>Organ Performance</h2>
+
+        {% for organ, data in organ_results.items() %}
+
+            <div class="organ-row">
+
+                <strong>{{ organ|capitalize }}</strong>
+
+                <span>
+                    {{ data.accuracy|round|int }}%
+                </span>
+
+            </div>
+
+            <div class="bar">
+
+                <div
+                    class="bar-fill"
+                    data-progress="{{ data.accuracy }}"
+                ></div>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- RECOMMENDATIONS -->
+
+    <div class="panel">
+
+        <h2>Learning Recommendations</h2>
+
+        {% if recommendations %}
+
+            {% for item in recommendations %}
+
+                <div class="answer">
+
+                    <strong>
+                        {{ item.organ|capitalize }}
+                    </strong>
+
+                    <p class="muted">
+                        Akurasi:
+                        {{ item.accuracy|round|int }}%
+                    </p>
+
+                    <p>
+                        {{ item.recommendation }}
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>
+                Bagus! Tidak ada organ dengan akurasi di bawah 70%.
+                Pertahankan pemahamanmu dan terus berlatih.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ANSWER REVIEW -->
+
+    <div class="panel">
+
+        <h2>Answer Review</h2>
+
+        {% for item in result.answers %}
+
+            <div class="answer {% if item.is_correct %}correct{% else %}wrong{% endif %}">
+
+                <p class="muted">
+                    Question {{ loop.index }}
+                    · {{ item.organ|capitalize }}
+                </p>
+
+                <strong>
+                    {{ item.question }}
+                </strong>
+
+                {% set options = [
+                    item.option_a,
+                    item.option_b,
+                    item.option_c,
+                    item.option_d
+                ] %}
+
+                <p>
+                    Jawabanmu:
+
+                    {% if item.selected_answer is not none %}
+
+                        {{ ["A", "B", "C", "D"][item.selected_answer] }}.
+                        {{ options[item.selected_answer] }}
+
+                    {% else %}
+
+                        Tidak dijawab
+
+                    {% endif %}
+                </p>
+
+                <p>
+                    Jawaban benar:
+
+                    <strong>
+                        {{ ["A", "B", "C", "D"][item.correct_answer] }}.
+                        {{ options[item.correct_answer] }}
+                    </strong>
+                </p>
+
+                <p class="muted">
+                    {{ item.explanation }}
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <a class="button" href="{{ url_for('quiz_center') }}">
+        Try Again
+    </a>
+
+    <a
+        class="button secondary"
+        href="{{ url_for('player_history', name=result.attempt.student_name) }}"
+    >
+        Player History
+    </a>
+
+    <a
+        class="button secondary"
+        href="{{ url_for('recommendation', name=result.attempt.student_name) }}"
+    >
+        Recommendations
+    </a>
+
+</div>
+
+
+<script>
+    // ORGAN PERFORMANCE BARS
+
+    document.querySelectorAll(".bar-fill").forEach(function(bar) {
+
+        const progress = Number(bar.dataset.progress);
+
+        bar.style.width =
+            Math.max(0, Math.min(100, progress)) + "%";
+
+    });
+</script>
+
+</body>
+</html>

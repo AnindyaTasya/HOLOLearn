@@ -1,0 +1,609 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz Center | HOLOLearn</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 35px 18px;
+            background: #080810;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .container {
+            width: min(760px, 100%);
+            margin: auto;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        a {
+            color: #d7a5ff;
+            text-decoration: none;
+        }
+
+        .panel {
+            padding: 32px;
+            border: 1px solid #373047;
+            border-radius: 22px;
+            background: #14121d;
+        }
+
+        h1 {
+            font-size: clamp(26px, 5vw, 38px);
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-size: 22px;
+        }
+
+        .muted {
+            color: #aaa5b7;
+            line-height: 1.8;
+        }
+
+        .intro-label {
+            color: #d7a5ff;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            margin: 12px 0 20px;
+            border-radius: 12px;
+            border: 1px solid #514364;
+            background: #0c0b13;
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #c58cff;
+        }
+
+        button {
+            padding: 13px 22px;
+            border: 0;
+            border-radius: 12px;
+            background: #c58cff;
+            color: #170d22;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        button:hover {
+            opacity: .85;
+            transform: translateY(-2px);
+        }
+
+        button.secondary {
+            background: #30283d;
+            color: white;
+        }
+
+        button:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+        }
+
+        .timer {
+            padding: 10px 16px;
+            border-radius: 12px;
+            background: #30233d;
+            color: #e5baff;
+            font-size: 16px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .progress {
+            height: 8px;
+            background: #30283d;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 22px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #ce9cff;
+            transition: width .3s ease;
+        }
+
+        .question-number {
+            color: #d7a5ff;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .question {
+            font-size: 21px;
+            font-weight: 600;
+            line-height: 1.7;
+            margin: 25px 0;
+        }
+
+        .organ-label {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 9px;
+            background: #30233d;
+            color: #e5baff;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .option {
+            display: flex;
+            gap: 13px;
+            align-items: center;
+            padding: 16px;
+            margin: 12px 0;
+            border: 1px solid #3e354b;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .option:hover {
+            border-color: #c58cff;
+            background: #21192c;
+        }
+
+        .option:has(input:checked) {
+            border-color: #c58cff;
+            background: #2a2038;
+        }
+
+        .option input {
+            accent-color: #c58cff;
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+        }
+
+        .option-letter {
+            color: #d7a5ff;
+            font-weight: 700;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .alert {
+            color: #ffb0ba;
+            margin-bottom: 18px;
+            padding: 12px;
+            border-radius: 10px;
+            background: #301c28;
+        }
+
+        .instructions {
+            padding: 18px;
+            margin: 22px 0;
+            border: 1px solid #393044;
+            border-radius: 14px;
+            background: #1b1725;
+        }
+
+        .instructions li {
+            margin: 8px 0;
+            color: #c2bdcc;
+        }
+
+        .empty-space {
+            width: 90px;
+        }
+
+        @media(max-width: 520px) {
+            body {
+                padding: 22px 13px;
+            }
+
+            .panel {
+                padding: 22px;
+            }
+
+            .top {
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .question {
+                font-size: 18px;
+            }
+
+            .actions button {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- TOP NAVIGATION -->
+    <div class="top">
+
+        <a href="/">
+            ← Back to Home
+        </a>
+
+        {% if mode == "play" %}
+
+        <div
+            class="timer"
+            id="timer"
+            data-remaining="{{ remaining }}"
+            data-finish-url="{{ url_for('finish_quiz') }}"
+        >
+            25:00
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- FLASH MESSAGES -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% for category, message in messages %}
+
+            <div class="alert">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endwith %}
+
+
+    <!-- START QUIZ PAGE -->
+    {% if mode == "start" %}
+
+    <div class="panel">
+
+        <p class="intro-label">
+            HOLOLearn / Learning Assessment
+        </p>
+
+        <h1>Quiz Center</h1>
+
+        <p class="muted">
+            Welcome to the HOLOLearn Quiz Center!
+            Uji pemahamanmu mengenai enam organ utama
+            dalam tubuh manusia melalui 20 soal pilihan ganda.
+        </p>
+
+
+        <div class="instructions">
+
+            <h2>Quiz Instructions</h2>
+
+            <ul>
+                <li>Jumlah soal: 20 pertanyaan.</li>
+                <li>Materi: Brain, Heart, Lungs, Liver, Stomach, dan Kidneys.</li>
+                <li>Waktu pengerjaan: 25 menit.</li>
+                <li>Setiap pertanyaan memiliki empat pilihan jawaban.</li>
+                <li>Jawaban dapat diubah sebelum kuis dikumpulkan.</li>
+                <li>Hasil akan menampilkan nilai dan rekomendasi belajar.</li>
+            </ul>
+
+        </div>
+
+
+        <form method="POST">
+
+            <label for="student_name">
+                Enter Your Name
+            </label>
+
+            <input
+                type="text"
+                id="student_name"
+                name="student_name"
+                maxlength="80"
+                placeholder="Masukkan nama kamu..."
+                required
+            >
+
+            <button type="submit">
+                Start Quiz →
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- QUIZ PLAYING PAGE -->
+    {% elif mode == "play" %}
+
+    <div class="panel">
+
+        <p class="muted">
+            Student: {{ quiz.student_name }}
+        </p>
+
+
+        <div class="question-number">
+
+            Question {{ current_index + 1 }} of 20
+
+        </div>
+
+
+        <!-- PROGRESS BAR -->
+        <div class="progress">
+
+            <div
+                class="progress-fill"
+                id="progressFill"
+                data-progress="{{ ((current_index + 1) / 20 * 100)|round }}"
+            ></div>
+
+        </div>
+
+
+        <!-- ORGAN LABEL -->
+        <div class="organ-label">
+
+            {{ question.organ|capitalize }}
+
+        </div>
+
+
+        <!-- QUESTION -->
+        <div class="question">
+
+            {{ question.question }}
+
+        </div>
+
+
+        <!-- ANSWER OPTIONS -->
+        {% set options = [
+            question.option_a,
+            question.option_b,
+            question.option_c,
+            question.option_d
+        ] %}
+
+
+        <form method="POST" id="questionForm">
+
+            <input
+                type="hidden"
+                name="question_id"
+                value="{{ question.id }}"
+            >
+
+            <input
+                type="hidden"
+                name="current_index"
+                value="{{ current_index }}"
+            >
+
+
+            {% for option in options %}
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="answer"
+                    value="{{ loop.index0 }}"
+                    {% if answers.get(question.id|string) == loop.index0|string %}
+                    checked
+                    {% endif %}
+                >
+
+                <span class="option-letter">
+
+                    {{ ["A", "B", "C", "D"][loop.index0] }}.
+
+                </span>
+
+                <span>
+
+                    {{ option }}
+
+                </span>
+
+            </label>
+
+            {% endfor %}
+
+
+            <!-- NAVIGATION BUTTONS -->
+            <div class="actions">
+
+                {% if current_index > 0 %}
+
+                <button
+                    class="secondary"
+                    type="submit"
+                    name="action"
+                    value="previous"
+                    formnovalidate
+                >
+                    ← Previous
+                </button>
+
+                {% else %}
+
+                <div class="empty-space"></div>
+
+                {% endif %}
+
+
+                {% if current_index < 19 %}
+
+                <button
+                    type="submit"
+                    name="action"
+                    value="next"
+                    formnovalidate
+                >
+                    Next →
+                </button>
+
+                {% else %}
+
+                <button
+                    type="submit"
+                    name="action"
+                    value="finish"
+                    formnovalidate
+                >
+                    Finish Quiz
+                </button>
+
+                {% endif %}
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    {% endif %}
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script>
+
+    // =====================================
+    // PROGRESS BAR
+    // =====================================
+
+    const progressFill = document.getElementById("progressFill");
+
+    if (progressFill) {
+
+        const progressValue = Number(
+            progressFill.dataset.progress
+        );
+
+        progressFill.style.width =
+            progressValue + "%";
+
+    }
+
+
+    // =====================================
+    // COUNTDOWN TIMER
+    // =====================================
+
+    const timerElement = document.getElementById("timer");
+
+    if (timerElement) {
+
+        let remainingSeconds = Number(
+            timerElement.dataset.remaining
+        );
+
+        const finishUrl = timerElement.dataset.finishUrl;
+
+
+        function updateTimer() {
+
+            const minutes = Math.floor(
+                remainingSeconds / 60
+            );
+
+            const seconds = remainingSeconds % 60;
+
+
+            timerElement.textContent =
+                String(minutes).padStart(2, "0") + ":" +
+                String(seconds).padStart(2, "0");
+
+
+            if (remainingSeconds <= 60) {
+
+                timerElement.style.color = "#ff9ba8";
+
+            }
+
+
+            if (remainingSeconds <= 0) {
+
+                window.location.href = finishUrl;
+
+                return;
+
+            }
+
+
+            remainingSeconds--;
+
+        }
+
+
+        // INITIAL TIMER DISPLAY
+        updateTimer();
+
+
+        // UPDATE EVERY SECOND
+        const timerInterval = setInterval(function() {
+
+            if (remainingSeconds <= 0) {
+
+                clearInterval(timerInterval);
+
+                return;
+
+            }
+
+            updateTimer();
+
+        }, 1000);
+
+    }
+
+</script>
+
+</body>
+</html>

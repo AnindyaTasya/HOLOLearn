@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Lungs | HOLOLearn</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/lungs.css') }}">
+
+    <script type="module"
+        src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js">
+    </script>
+</head>
+<body>
+
+<header class="lungs-header">
+    <a href="{{ url_for('learning_center') }}" class="back-link">
+        ← Learning Center
+    </a>
+    <span class="header-label">HOLOLEARN / SISTEM PERNAPASAN</span>
+</header>
+
+<main class="lungs-container">
+
+    <section class="hero-section">
+        <p class="eyebrow">HUMAN ANATOMY · RESPIRATORY SYSTEM</p>
+        <h1>Paru-paru <span>(Lungs)</span></h1>
+        <p class="hero-description">
+            Kenali bagaimana paru-paru bekerja, mengambil oksigen,
+            dan membantu tubuh mengeluarkan karbon dioksida.
+        </p>
+
+        <div class="model-panel">
+            <div class="model-heading">
+                <div>
+                    <p class="eyebrow">MODEL ANATOMI 3D</p>
+                    <h2>Struktur Paru-paru</h2>
+                </div>
+                <span class="model-hint">Geser untuk memutar · Cubit untuk zoom</span>
+            </div>
+
+            <model-viewer
+                src="{{ url_for('static', filename='models/learning/lungs.glb') }}"
+                alt="Model 3D paru-paru manusia"
+                camera-controls
+                auto-rotate
+                rotation-per-second="12deg"
+                interaction-prompt="none"
+                shadow-intensity="1"
+                exposure="1"
+                camera-orbit="0deg 75deg auto"
+                field-of-view="35deg">
+            </model-viewer>
+
+            <p class="model-caption">
+                Putar model untuk mengamati bentuk paru-paru dari berbagai sisi.
+            </p>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <p class="eyebrow">01 · PENGENALAN</p>
+        <h2>Mengenal Paru-paru</h2>
+
+        <div class="info-grid">
+            <article class="topic-card pastel-blue">
+                <h3>Apa itu paru-paru?</h3>
+                <p>
+                    Paru-paru adalah sepasang organ utama dalam sistem
+                    pernapasan yang berfungsi melakukan pertukaran gas.
+                    Oksigen dari udara masuk ke dalam darah, sedangkan
+                    karbon dioksida dikeluarkan dari darah untuk diembuskan.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-pink">
+                <h3>Letak paru-paru</h3>
+                <p>
+                    Paru-paru berada di dalam rongga dada, di sebelah kanan
+                    dan kiri jantung. Organ ini dilindungi oleh tulang rusuk
+                    dan dilapisi oleh selaput yang disebut pleura.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-yellow">
+                <h3>Paru-paru kanan dan kiri</h3>
+                <p>
+                    Paru-paru kanan memiliki tiga lobus, yaitu superior,
+                    medius, dan inferior. Paru-paru kiri memiliki dua lobus,
+                    yaitu superior dan inferior, karena sebagian ruang dada
+                    ditempati oleh jantung.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-purple">
+                <h3>Fungsi utama</h3>
+                <p>
+                    Paru-paru memasok oksigen untuk kebutuhan sel tubuh,
+                    membuang karbon dioksida, serta membantu menjaga
+                    keseimbangan asam dan basa darah.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <p class="eyebrow">02 · ANATOMI LUAR</p>
+        <h2>Bagian Luar Paru-paru</h2>
+
+        <div class="image-layout">
+            <div class="image-card">
+                <img
+                    src="{{ url_for('static', filename='models/learning/anatomi luar paru paru.jpg') }}"
+                    alt="Anatomi luar paru-paru">
+            </div>
+
+            <div class="topic-card pastel-blue">
+                <h3>Lobus paru-paru</h3>
+                <p>
+                    Lobus adalah bagian besar penyusun paru-paru yang
+                    dipisahkan oleh celah atau fisura.
+                </p>
+                <ul>
+                    <li><strong>Lobus superior kanan:</strong> bagian atas paru-paru kanan.</li>
+                    <li><strong>Lobus medius kanan:</strong> bagian tengah paru-paru kanan.</li>
+                    <li><strong>Lobus inferior kanan:</strong> bagian bawah paru-paru kanan.</li>
+                    <li><strong>Lobus superior kiri:</strong> bagian atas paru-paru kiri.</li>
+                    <li><strong>Lobus inferior kiri:</strong> bagian bawah paru-paru kiri.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <article class="topic-card pastel-pink">
+                <h3>Pleura</h3>
+                <p>
+                    Pleura adalah selaput berlapis dua yang membungkus
+                    paru-paru. Cairan pleura di antara lapisannya membantu
+                    mengurangi gesekan saat paru-paru bergerak.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-yellow">
+                <h3>Diafragma</h3>
+                <p>
+                    Diafragma merupakan otot berbentuk kubah yang berada
+                    di bawah paru-paru. Pergerakannya mengubah volume
+                    rongga dada selama proses pernapasan.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <p class="eyebrow">03 · ANATOMI DALAM</p>
+        <h2>Bagian Dalam Paru-paru</h2>
+
+        <div class="image-layout">
+            <div class="image-card">
+               <img
+                src="{{ url_for('static', filename='models/learning/anatomi dalam paruparu.jpg') }}"
+                 alt="Anatomi dalam paru-paru"
+>
+            </div>
+
+            <div class="topic-card pastel-purple">
+                <h3>Saluran pernapasan</h3>
+                <p>
+                    Udara melewati saluran yang bercabang semakin kecil
+                    hingga mencapai alveolus.
+                </p>
+                <ul>
+                    <li><strong>Trakea:</strong> saluran utama yang membawa udara menuju bronkus.</li>
+                    <li><strong>Bronkus:</strong> dua cabang utama trakea menuju paru-paru kanan dan kiri.</li>
+                    <li><strong>Bronkiolus:</strong> cabang kecil bronkus yang menyalurkan udara.</li>
+                    <li><strong>Alveolus:</strong> kantung udara kecil tempat pertukaran gas.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="topic-card pastel-green">
+            <h3>Alveolus</h3>
+            <p>
+                Alveolus memiliki dinding yang sangat tipis dan dikelilingi
+                jaringan kapiler darah. Struktur ini memungkinkan oksigen
+                dan karbon dioksida berdifusi antara udara dan darah.
+            </p>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <p class="eyebrow">04 · JALUR UDARA</p>
+        <h2>Perjalanan Udara di Dalam Tubuh</h2>
+
+        <div class="airflow">
+            <div class="air-step">Hidung / Mulut</div>
+            <span>↓</span>
+            <div class="air-step">Faring</div>
+            <span>↓</span>
+            <div class="air-step">Laring</div>
+            <span>↓</span>
+            <div class="air-step">Trakea</div>
+            <span>↓</span>
+            <div class="air-step">Bronkus</div>
+            <span>↓</span>
+            <div class="air-step">Bronkiolus</div>
+            <span>↓</span>
+            <div class="air-step final-step">Alveolus</div>
+        </div>
+
+        <p class="section-note">
+            Di alveolus, oksigen berpindah ke darah dan karbon dioksida
+            berpindah dari darah menuju alveolus untuk dikeluarkan.
+        </p>
+    </section>
+
+    <section class="content-section">
+        <p class="eyebrow">05 · MEKANISME PERNAPASAN</p>
+        <h2>Bagaimana Kita Bernapas?</h2>
+
+        <div class="image-card breathing-image">
+            <img
+                src="{{ url_for('static', filename='models/learning/mekanisme inspirasi dan ekspirasi.jpg') }}"
+                alt="Mekanisme inspirasi dan ekspirasi">
+        </div>
+
+        <div class="info-grid">
+            <article class="topic-card pastel-blue">
+                <h3>Inspirasi</h3>
+                <p>
+                    Inspirasi adalah proses masuknya udara ke paru-paru.
+                    Diafragma berkontraksi dan bergerak ke bawah,
+                    sedangkan tulang rusuk terangkat. Volume rongga dada
+                    meningkat, tekanan di dalam paru-paru menurun,
+                    sehingga udara masuk.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-yellow">
+                <h3>Ekspirasi</h3>
+                <p>
+                    Ekspirasi adalah proses keluarnya udara dari paru-paru.
+                    Saat bernapas normal, diafragma relaksasi dan bergerak
+                    ke atas. Volume rongga dada berkurang, tekanan di dalam
+                    paru-paru meningkat, sehingga udara keluar.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <p class="eyebrow">06 · PERTUKARAN GAS</p>
+        <h2>Pertukaran Oksigen dan Karbon Dioksida</h2>
+
+        <img
+            class="alveolus-img"
+            src="{{ url_for('static', filename='models/learning/pertukaran gas di alveoulus.jpg') }}"
+            alt="Pertukaran gas di alveolus">
+        </div>
+
+        <div class="info-grid">
+            <article class="topic-card pastel-green">
+                <h3>Oksigen (O₂)</h3>
+                <p>
+                    Tekanan parsial oksigen di alveolus lebih tinggi
+                    daripada di darah kapiler yang datang dari jaringan.
+                    Karena perbedaan ini, oksigen berdifusi melewati
+                    dinding alveolus dan kapiler menuju darah.
+                    Sebagian besar oksigen kemudian diikat hemoglobin.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-pink">
+                <h3>Karbon dioksida (CO₂)</h3>
+                <p>
+                    Karbon dioksida dari darah berdifusi menuju alveolus
+                    karena perbedaan tekanan parsial. Gas ini kemudian
+                    dikeluarkan saat ekspirasi.
+                </p>
+            </article>
+        </div>
+
+        <div class="topic-card pastel-purple">
+            <h3>Mengapa alveolus penting?</h3>
+            <p>
+                Jumlah alveolus yang sangat banyak menghasilkan luas
+                permukaan pertukaran gas yang besar. Dindingnya tipis
+                dan memiliki permukaan lembap sehingga proses difusi
+                berlangsung secara efisien.
+            </p>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <p class="eyebrow">07 · SIRKULASI PULMONAL</p>
+        <h2>Hubungan Jantung dan Paru-paru</h2>
+
+        <div class="image-card">
+            <img
+                src="{{ url_for('static', filename='models/learning/sirkulasi darah paruparu.jpg') }}"
+                alt="Sirkulasi darah paru-paru">
+        </div>
+
+        <div class="topic-card pastel-blue">
+            <h3>Alur sirkulasi pulmonal</h3>
+            <p>
+                Sirkulasi pulmonal adalah peredaran darah dari jantung
+                menuju paru-paru dan kembali ke jantung.
+            </p>
+            <ol>
+                <li>Ventrikel kanan memompa darah miskin oksigen.</li>
+                <li>Darah mengalir melalui arteri pulmonalis menuju paru-paru.</li>
+                <li>Di kapiler paru-paru terjadi pertukaran gas.</li>
+                <li>Darah yang kaya oksigen kembali melalui vena pulmonalis.</li>
+                <li>Darah masuk ke atrium kiri jantung.</li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <p class="eyebrow">08 · KESEHATAN PARU-PARU</p>
+        <h2>Gangguan dan Penyakit Paru-paru</h2>
+
+        <div class="info-grid">
+            <article class="topic-card pastel-pink">
+                <h3>Asma</h3>
+                <p>
+                    Peradangan kronis saluran napas yang dapat menyebabkan
+                    penyempitan saluran, mengi, batuk, dan sesak napas.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-yellow">
+                <h3>Bronkitis</h3>
+                <p>
+                    Peradangan pada bronkus yang dapat menyebabkan batuk
+                    dan produksi lendir berlebih.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-blue">
+                <h3>Pneumonia</h3>
+                <p>
+                    Infeksi yang menyebabkan peradangan pada kantung udara
+                    paru-paru. Alveolus dapat terisi cairan atau nanah.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-purple">
+                <h3>Tuberkulosis (TBC)</h3>
+                <p>
+                    Penyakit infeksi akibat bakteri Mycobacterium tuberculosis
+                    yang paling sering menyerang paru-paru.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-green">
+                <h3>PPOK</h3>
+                <p>
+                    Penyakit paru obstruktif kronis merupakan kelompok
+                    penyakit yang menyebabkan hambatan aliran udara,
+                    termasuk bronkitis kronis dan emfisema.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-yellow">
+                <h3>Menjaga kesehatan paru-paru</h3>
+                <ul>
+                    <li>Menghindari rokok dan asap rokok.</li>
+                    <li>Mengurangi paparan polusi dan debu.</li>
+                    <li>Berolahraga secara teratur.</li>
+                    <li>Menjaga kebersihan lingkungan.</li>
+                    <li>Melakukan pemeriksaan bila mengalami keluhan.</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <section class="content-section quiz-section" id="quiz">
+        <p class="eyebrow">UJI PEMAHAMAN</p>
+        <h2>Kuis Sistem Pernapasan</h2>
+        <p class="section-note">
+            Jawab pertanyaan berikut untuk menguji pemahamanmu.
+            Setelah dikirim, kamu dapat melihat jawaban benar dan penjelasannya.
+        </p>
+
+        <form id="lungsQuiz">
+
+            <div class="question-card" data-answer="b">
+                <h3>1. Di bagian manakah pertukaran gas terjadi?</h3>
+                <label><input type="radio" name="q1" value="a"> Bronkus</label>
+                <label><input type="radio" name="q1" value="b"> Alveolus</label>
+                <label><input type="radio" name="q1" value="c"> Trakea</label>
+                <p class="explanation">
+                    Alveolus adalah kantung udara kecil yang dikelilingi
+                    kapiler darah dan menjadi tempat pertukaran oksigen
+                    serta karbon dioksida.
+                </p>
+            </div>
+
+            <div class="question-card" data-answer="c">
+                <h3>2. Berapa jumlah lobus pada paru-paru kanan?</h3>
+                <label><input type="radio" name="q2" value="a"> Dua lobus</label>
+                <label><input type="radio" name="q2" value="b"> Empat lobus</label>
+                <label><input type="radio" name="q2" value="c"> Tiga lobus</label>
+                <p class="explanation">
+                    Paru-paru kanan memiliki tiga lobus: superior,
+                    medius, dan inferior.
+                </p>
+            </div>
+
+            <div class="question-card" data-answer="a">
+                <h3>3. Apa yang terjadi pada diafragma saat inspirasi?</h3>
+                <label><input type="radio" name="q3" value="a"> Berkontraksi dan bergerak ke bawah</label>
+                <label><input type="radio" name="q3" value="b"> Relaksasi dan bergerak ke atas</label>
+                <label><input type="radio" name="q3" value="c"> Tidak mengalami perubahan</label>
+                <p class="explanation">
+                    Saat inspirasi, diafragma berkontraksi dan mendatar
+                    ke arah bawah sehingga volume rongga dada meningkat.
+                </p>
+            </div>
+
+            <div class="question-card" data-answer="b">
+                <h3>4. Gas apakah yang masuk ke darah dari alveolus?</h3>
+                <label><input type="radio" name="q4" value="a"> Karbon dioksida</label>
+                <label><input type="radio" name="q4" value="b"> Oksigen</label>
+                <label><input type="radio" name="q4" value="c"> Nitrogen saja</label>
+                <p class="explanation">
+                    Oksigen berdifusi dari alveolus ke kapiler darah
+                    dan sebagian besar diangkut oleh hemoglobin.
+                </p>
+            </div>
+
+            <div class="question-card" data-answer="c">
+                <h3>5. Pembuluh darah yang membawa darah dari jantung menuju paru-paru adalah?</h3>
+                <label><input type="radio" name="q5" value="a"> Vena pulmonalis</label>
+                <label><input type="radio" name="q5" value="b"> Aorta</label>
+                <label><input type="radio" name="q5" value="c"> Arteri pulmonalis</label>
+                <p class="explanation">
+                    Arteri pulmonalis membawa darah miskin oksigen
+                    dari ventrikel kanan menuju paru-paru.
+                </p>
+            </div>
+
+            <button type="submit" class="submit-quiz">
+                KIRIM JAWABAN
+            </button>
+        </form>
+
+        <div id="quizResult" class="quiz-result" aria-live="polite"></div>
+    </section>
+
+    <section class="references-section">
+        <p class="eyebrow">REFERENSI</p>
+        <h2>Daftar Pustaka</h2>
+        <ol>
+            <li>
+                Hall, J. E. (2021). <em>Guyton and Hall Textbook of Medical
+                Physiology</em> (14th ed.). Elsevier.
+            </li>
+            <li>
+                Tortora, G. J., & Derrickson, B. (2017).
+                <em>Principles of Anatomy and Physiology</em> (15th ed.).
+                Wiley.
+            </li>
+            <li>
+                OpenStax. (2022). <em>Anatomy and Physiology 2e:
+                The Respiratory System</em>. Rice University.
+            </li>
+        </ol>
+        <p class="reference-note">
+            Materi ini untuk pembelajaran anatomi dan fisiologi,
+            bukan pengganti diagnosis atau konsultasi medis.
+        </p>
+    </section>
+
+</main>
+
+<footer class="lungs-footer">
+    HOLOLEARN · EXPLORE THE SCIENCE BEHIND YOURSELF
+</footer>
+
+<script src="{{ url_for('static', filename='js/lungs.js') }}"></script>
+</body>
+</html>

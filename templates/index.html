@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HOLOLearn | Beyond the Human Body</title>
+
+    <!-- CSS utama -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- CSS homepage -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/homepage-3d.css') }}">
+
+    <!-- Three.js Import Map -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <!-- Model Viewer -->
+    <script type="module"
+        src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js">
+    </script>
+</head>
+
+<body>
+
+    <main class="holo-home">
+
+        <!-- ================================= -->
+        <!-- PAGE 1: HOMEPAGE -->
+        <!-- ================================= -->
+
+        <section class="hero-section" id="home">
+
+            <div class="star-layer"></div>
+            <div class="galaxy-glow"></div>
+
+            <!-- Navigation -->
+            <nav class="main-navigation">
+                <a href="/" class="logo">HOLO<span>LEARN</span></a>
+
+                <div class="nav-links">
+                    <a href="/">Home</a>
+                    <a href="/learning">Learning Center</a>
+                    <a href="/quiz">Quiz</a>
+                    <a href="/dashboard">Dashboard</a>
+                </div>
+            </nav>
+
+            <!-- Title -->
+            <div class="hero-heading">
+
+                <p class="hero-eyebrow">
+                    INTERACTIVE HUMAN ANATOMY EXPERIENCE
+                </p>
+
+                <h1 class="rainbow-title">
+                    BEYOND THE<br>
+                    HUMAN BODY
+                </h1>
+
+                <p class="hero-subtitle">
+                    Explore the Science Behind Yourself
+                </p>
+
+            </div>
+
+            <!-- Human 3D -->
+            <div class="human-stage">
+
+                <div class="human-aura"></div>
+
+                <div id="human-3d"></div>
+
+            </div>
+
+            <p class="human-caption">
+                DISCOVER THE AMAZING SYSTEM INSIDE YOU
+            </p>
+
+            <!-- Next Button -->
+            <button class="next-button" id="next-button">
+                NEXT
+                <span>→</span>
+            </button>
+
+            <p class="scroll-hint">
+                SCROLL TO EXPLORE
+            </p>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- PAGE 2: WHAT WILL WE LEARN -->
+        <!-- ================================= -->
+
+        <section class="learn-section" id="what-we-learn">
+
+            <div class="learn-background"></div>
+
+            <div class="learn-heading">
+
+                <p class="hero-eyebrow">
+                    LET'S EXPLORE THE HUMAN BODY
+                </p>
+
+                <h2>
+                    WHAT WILL WE
+                    <span>LEARN?</span>
+                </h2>
+
+                <p>
+                    Discover six important organs that help
+                    your body function every day.
+                </p>
+
+            </div>
+
+
+            <!-- Organ Cards -->
+            <div class="organ-grid">
+
+                <!-- BRAIN -->
+                <article class="organ-card">
+
+                    <div class="organ-model">
+                        <model-viewer
+                            src="/static/models/learning/brain.glb"
+                            camera-controls
+                            auto-rotate
+                            rotation-per-second="18deg"
+                            interaction-prompt="none"
+                            shadow-intensity="0.6"
+                            alt="3D Brain Model">
+                        </model-viewer>
+                    </div>
+
+                    <span class="organ-number">01</span>
+
+                    <h3>BRAIN</h3>
+
+                    <p>
+                        The control center of your body.
+                        It helps you think, learn, remember,
+                        and control movement.
+                    </p>
+
+                </article>
+
+
+                <!-- HEART -->
+                <article class="organ-card">
+
+                    <div class="organ-model">
+                        <model-viewer
+                            src="/static/models/learning/heart.glb"
+                            camera-controls
+                            auto-rotate
+                            rotation-per-second="18deg"
+                            interaction-prompt="none"
+                            shadow-intensity="0.6"
+                            alt="3D Heart Model">
+                        </model-viewer>
+                    </div>
+
+                    <span class="organ-number">02</span>
+
+                    <h3>HEART</h3>
+
+                    <p>
+                        Pumps blood throughout your body
+                        to deliver oxygen and nutrients.
+                    </p>
+
+                </article>
+
+
+                <!-- LUNGS -->
+                <article class="organ-card">
+
+                    <div class="organ-model">
+                        <model-viewer
+                            src="/static/models/learning/lungs.glb"
+                            camera-controls
+                            auto-rotate
+                            rotation-per-second="18deg"
+                            interaction-prompt="none"
+                            shadow-intensity="0.6"
+                            alt="3D Lungs Model">
+                        </model-viewer>
+                    </div>
+
+                    <span class="organ-number">03</span>
+
+                    <h3>LUNGS</h3>
+
+                    <p>
+                        Help you breathe by taking in oxygen
+                        and releasing carbon dioxide.
+                    </p>
+
+                </article>
+
+
+                <!-- LIVER -->
+                <article class="organ-card">
+
+                    <div class="organ-model">
+                        <model-viewer
+                            src="/static/models/learning/liver.glb"
+                            camera-controls
+                            auto-rotate
+                            rotation-per-second="18deg"
+                            interaction-prompt="none"
+                            shadow-intensity="0.6"
+                            alt="3D Liver Model">
+                        </model-viewer>
+                    </div>
+
+                    <span class="organ-number">04</span>
+
+                    <h3>LIVER</h3>
+
+                    <p>
+                        Processes nutrients, supports digestion,
+                        and helps remove harmful substances.
+                    </p>
+
+                </article>
+
+
+                <!-- STOMACH -->
+                <article class="organ-card">
+
+                    <div class="organ-model">
+                        <model-viewer
+                            src="/static/models/learning/stomach.glb"
+                            camera-controls
+                            auto-rotate
+                            rotation-per-second="18deg"
+                            interaction-prompt="none"
+                            shadow-intensity="0.6"
+                            alt="3D Stomach Model">
+                        </model-viewer>
+                    </div>
+
+                    <span class="organ-number">05</span>
+
+                    <h3>STOMACH</h3>
+
+                    <p>
+                        Breaks down food during digestion
+                        so your body can absorb nutrients.
+                    </p>
+
+                </article>
+
+
+                <!-- KIDNEYS -->
+                <article class="organ-card">
+
+                    <div class="organ-model">
+                        <model-viewer
+                            src="/static/models/learning/kidney.glb"
+                            camera-controls
+                            auto-rotate
+                            rotation-per-second="18deg"
+                            interaction-prompt="none"
+                            shadow-intensity="0.6"
+                            alt="3D Kidney Model">
+                        </model-viewer>
+                    </div>
+
+                    <span class="organ-number">06</span>
+
+                    <h3>KIDNEYS</h3>
+
+                    <p>
+                        Filter waste from your blood
+                        and balance fluids in your body.
+                    </p>
+
+                </article>
+
+            </div>
+
+
+            <!-- Learning Center Button -->
+            <div class="learn-footer">
+
+                <p>
+                    READY TO DISCOVER MORE?
+                </p>
+
+                <a href="/learning" class="learning-button">
+                    ENTER LEARNING CENTER
+                    <span>→</span>
+                </a>
+
+                <a href="#home" class="back-to-home">
+                    ↑ Back to Homepage
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Homepage 3D JavaScript -->
+    <script type="module"
+        src="{{ url_for('static', filename='js/homepage-3d.js') }}">
+    </script>
+
+</body>
+</html>
+
+<!-- QUIZ CENTER SECTION -->
+<section class="quiz-center-section">
+
+    <div class="quiz-center-content">
+
+        <p class="quiz-label">TEST YOUR KNOWLEDGE</p>
+
+        <h2>Ready to Challenge Yourself?</h2>
+
+        <p>
+            Setelah mempelajari anatomi tubuh manusia,
+            uji pemahamanmu melalui 20 pertanyaan interaktif
+            di HOLOLearn Quiz Center.
+        </p>
+
+        <a href="{{ url_for('quiz_center') }}" class="quiz-button">
+            Start Your Quiz →
+        </a>
+
+    </div>
+
+</section>

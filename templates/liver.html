@@ -1,0 +1,656 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Materi Hati | HoloLearn</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/liver.css') }}">
+
+    <script type="module"
+        src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js">
+    </script>
+</head>
+
+<body>
+
+<header class="liver-navbar">
+    <a href="/learning" class="back-link">← Learning Center</a>
+    <span class="navbar-brand">HOLOLEARN</span>
+</header>
+
+<main>
+
+    <!-- HERO -->
+    <section class="liver-hero">
+        <p class="eyebrow">HUMAN ANATOMY · DIGESTIVE SYSTEM</p>
+        <h1>MENGENAL <span>HATI</span></h1>
+        <p class="hero-description">
+            Organ penting yang menjalankan berbagai proses metabolisme,
+            mengolah nutrisi, menghasilkan empedu, dan membantu tubuh
+            memproses berbagai zat.
+        </p>
+
+        <div class="hero-model">
+            <model-viewer
+                src="{{ url_for('static', filename='models/learning/liver.glb') }}"
+                camera-controls
+                auto-rotate
+                rotation-per-second="12deg"
+                interaction-prompt="none"
+                shadow-intensity="1"
+                exposure="1"
+                alt="Model tiga dimensi organ hati manusia">
+            </model-viewer>
+        </div>
+
+        <p class="model-caption">
+            Putar dan perbesar model untuk mengamati bentuk hati.
+        </p>
+    </section>
+
+
+    <!-- INTRODUCTION -->
+    <section class="liver-section">
+        <div class="section-heading">
+            <p class="eyebrow">01 · PENGENALAN</p>
+            <h2>Apa Itu <span>Hati?</span></h2>
+        </div>
+
+        <div class="intro-card pastel-pink">
+            <p>
+                Hati atau liver merupakan organ internal terbesar dalam
+                tubuh manusia. Organ ini terletak di bagian kanan atas
+                rongga perut, tepat di bawah diafragma dan sebagian
+                terlindungi oleh tulang rusuk.
+            </p>
+            <p>
+                Hati memiliki banyak fungsi penting, mulai dari mengatur
+                metabolisme zat gizi, menyimpan energi, memproses obat
+                dan zat tertentu, hingga menghasilkan empedu yang
+                membantu pencernaan lemak.
+            </p>
+        </div>
+
+        <div class="fact-grid">
+            <article class="fact-card pastel-purple">
+                <span class="fact-number">01</span>
+                <h3>Organ Internal Terbesar</h3>
+                <p>
+                    Hati merupakan organ internal terbesar pada tubuh
+                    manusia dewasa.
+                </p>
+            </article>
+
+            <article class="fact-card pastel-yellow">
+                <span class="fact-number">02</span>
+                <h3>Memiliki Banyak Fungsi</h3>
+                <p>
+                    Hati terlibat dalam metabolisme, penyimpanan nutrisi,
+                    dan pengolahan berbagai zat.
+                </p>
+            </article>
+
+            <article class="fact-card pastel-mint">
+                <span class="fact-number">03</span>
+                <h3>Menghasilkan Empedu</h3>
+                <p>
+                    Empedu membantu proses pencernaan dan penyerapan
+                    lemak di usus halus.
+                </p>
+            </article>
+        </div>
+    </section>
+
+
+    <!-- EXTERNAL ANATOMY -->
+    <section class="liver-section">
+        <div class="section-heading">
+            <p class="eyebrow">02 · ANATOMI LUAR</p>
+            <h2>Struktur <span>Hati</span></h2>
+            <p>
+                Hati memiliki beberapa lobus yang dapat dikenali
+                berdasarkan bentuk dan letaknya.
+            </p>
+        </div>
+
+        <div class="image-content">
+            <img
+                src="{{ url_for('static', filename='models/learning/anatomi hati luar.jpg') }}"
+                alt="Diagram anatomi luar hati manusia"
+                loading="lazy">
+
+            <p class="image-caption">
+                Anatomi luar hati dan pembagian lobusnya.
+            </p>
+        </div>
+
+        <div class="topic-grid">
+            <article class="topic-card pastel-pink">
+                <h3>Lobus kanan</h3>
+                <p>
+                    Lobus terbesar pada hati. Terletak di sisi kanan
+                    dan dipisahkan dari lobus kiri secara anatomis
+                    oleh ligamen falciforme pada permukaan anterior.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-purple">
+                <h3>Lobus kiri</h3>
+                <p>
+                    Bagian hati yang lebih kecil dan terletak di sisi
+                    kiri. Lobus ini memanjang ke arah kiri atas
+                    rongga perut.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-yellow">
+                <h3>Lobus kaudatus</h3>
+                <p>
+                    Terletak pada permukaan posterior hati, dekat
+                    vena kava inferior dan porta hepatis.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-mint">
+                <h3>Lobus kuadratus</h3>
+                <p>
+                    Terletak pada permukaan inferior hati, di antara
+                    kantung empedu dan fisura ligamen teres.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-blue">
+                <h3>Ligamen falciforme</h3>
+                <p>
+                    Lipatan peritoneum yang menjadi penanda pemisahan
+                    anatomis lobus kanan dan kiri pada permukaan depan hati.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-peach">
+                <h3>Kantung empedu</h3>
+                <p>
+                    Organ kecil yang terletak di bawah hati.
+                    Fungsinya menyimpan dan memekatkan empedu.
+                </p>
+            </article>
+        </div>
+    </section>
+
+
+    <!-- MICROSCOPIC ANATOMY -->
+    <section class="liver-section">
+        <div class="section-heading">
+            <p class="eyebrow">03 · STRUKTUR MIKROSKOPIS</p>
+            <h2>Mengenal <span>Lobulus Hepatik</span></h2>
+            <p>
+                Jika diamati menggunakan mikroskop, jaringan hati
+                tersusun atas unit-unit kecil yang disebut lobulus hepatik.
+            </p>
+        </div>
+
+        <div class="image-content">
+            <img
+                src="{{ url_for('static', filename='models/learning/struktur lobulus hepatik.jpg') }}"
+                alt="Diagram struktur lobulus hepatik"
+                loading="lazy">
+
+            <p class="image-caption">
+                Gambaran struktur mikroskopis lobulus hepatik.
+            </p>
+        </div>
+
+        <div class="topic-grid">
+            <article class="topic-card pastel-pink">
+                <h3>Hepatosit</h3>
+                <p>
+                    Sel utama hati yang menjalankan berbagai proses,
+                    seperti metabolisme nutrisi, pembentukan protein
+                    plasma, dan produksi empedu.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-purple">
+                <h3>Sinusoid hati</h3>
+                <p>
+                    Saluran kapiler khusus tempat darah dari vena porta
+                    dan arteri hepatika mengalir melewati jaringan hati.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-yellow">
+                <h3>Vena sentral</h3>
+                <p>
+                    Pembuluh yang berada di bagian tengah lobulus
+                    dan menerima aliran darah dari sinusoid.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-mint">
+                <h3>Triad portal</h3>
+                <p>
+                    Kumpulan struktur di sekitar tepi lobulus yang
+                    terdiri dari cabang vena porta, arteri hepatika,
+                    dan saluran empedu.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-blue">
+                <h3>Sel Kupffer</h3>
+                <p>
+                    Sel imun berupa makrofag yang berada di sinusoid
+                    dan membantu membersihkan partikel serta
+                    mikroorganisme dari darah.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-peach">
+                <h3>Sel stelata hepatik</h3>
+                <p>
+                    Sel yang menyimpan vitamin A. Ketika terjadi
+                    kerusakan hati kronis, sel ini dapat berperan
+                    dalam pembentukan jaringan parut.
+                </p>
+            </article>
+        </div>
+    </section>
+
+
+    <!-- LIVER FUNCTIONS -->
+    <section class="liver-section">
+        <div class="section-heading">
+            <p class="eyebrow">04 · FUNGSI</p>
+            <h2>Apa Saja Fungsi <span>Hati?</span></h2>
+            <p>
+                Hati berperan dalam berbagai proses yang menjaga
+                keseimbangan tubuh.
+            </p>
+        </div>
+
+        <div class="topic-grid">
+            <article class="topic-card pastel-pink">
+                <h3>Metabolisme karbohidrat</h3>
+                <p>
+                    Hati menyimpan glukosa dalam bentuk glikogen
+                    dan dapat melepaskannya kembali ketika tubuh
+                    membutuhkan energi.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-purple">
+                <h3>Metabolisme lemak</h3>
+                <p>
+                    Hati mengolah asam lemak, membentuk trigliserida,
+                    kolesterol, dan berbagai komponen lipid lainnya.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-yellow">
+                <h3>Metabolisme protein</h3>
+                <p>
+                    Hati memproses asam amino, membentuk urea dari
+                    amonia, serta menghasilkan protein plasma
+                    seperti albumin.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-mint">
+                <h3>Pengolahan zat</h3>
+                <p>
+                    Hati membantu memodifikasi obat, alkohol,
+                    hormon, dan berbagai zat agar dapat diproses
+                    atau dikeluarkan oleh tubuh.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-blue">
+                <h3>Penyimpanan nutrisi</h3>
+                <p>
+                    Hati menyimpan glikogen, vitamin A, D, B12,
+                    serta mineral seperti zat besi.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-peach">
+                <h3>Produksi empedu</h3>
+                <p>
+                    Hati menghasilkan empedu yang membantu
+                    emulsifikasi lemak agar lebih mudah dicerna
+                    oleh enzim lipase.
+                </p>
+            </article>
+        </div>
+    </section>
+
+
+    <!-- BLOOD CIRCULATION -->
+    <section class="liver-section">
+        <div class="section-heading">
+            <p class="eyebrow">05 · SIRKULASI DARAH</p>
+            <h2>Bagaimana Darah Mengalir <span>Melalui Hati?</span></h2>
+            <p>
+                Hati memiliki dua sumber utama suplai darah
+                yang membawa zat berbeda.
+            </p>
+        </div>
+
+        <div class="image-content">
+            <img
+                src="{{ url_for('static', filename='models/learning/sirkulasi darah hati.jpg') }}"
+                alt="Diagram sirkulasi darah pada hati"
+                loading="lazy">
+
+            <p class="image-caption">
+                Suplai darah masuk dan aliran darah keluar dari hati.
+            </p>
+        </div>
+
+        <div class="topic-grid">
+            <article class="topic-card pastel-pink">
+                <h3>Vena porta hepatika</h3>
+                <p>
+                    Membawa darah yang kaya nutrisi dari saluran
+                    pencernaan dan organ terkait menuju hati.
+                    Darah ini relatif rendah oksigen dibandingkan
+                    darah arteri.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-purple">
+                <h3>Arteri hepatika</h3>
+                <p>
+                    Membawa darah yang kaya oksigen menuju jaringan
+                    hati untuk mendukung aktivitas sel-selnya.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-mint">
+                <h3>Vena hepatika</h3>
+                <p>
+                    Mengalirkan darah dari hati menuju vena kava
+                    inferior, kemudian kembali ke jantung.
+                </p>
+            </article>
+        </div>
+
+        <div class="info-note">
+            <strong>Hal penting:</strong>
+            Hati menerima darah dari vena porta hepatika dan
+            arteri hepatika. Keduanya mengalir melalui sinusoid,
+            kemudian darah dikumpulkan menuju vena sentral
+            dan akhirnya keluar melalui vena hepatika.
+        </div>
+    </section>
+
+
+    <!-- BILE -->
+    <section class="liver-section">
+        <div class="section-heading">
+            <p class="eyebrow">06 · PEMBENTUKAN EMPEDU</p>
+            <h2>Perjalanan <span>Empedu</span></h2>
+            <p>
+                Empedu diproduksi oleh hati dan membantu tubuh
+                mencerna serta menyerap lemak.
+            </p>
+        </div>
+
+        <div class="image-content">
+            <img
+                src="{{ url_for('static', filename='models/learning/jalur empedu.jpg') }}"
+                alt="Diagram jalur empedu dari hati ke usus dua belas jari"
+                loading="lazy">
+
+            <p class="image-caption">
+                Jalur pembentukan, penyimpanan, dan pengeluaran empedu.
+            </p>
+        </div>
+
+        <div class="process-list">
+            <article class="process-item">
+                <span class="process-number">01</span>
+                <div>
+                    <h3>Produksi empedu</h3>
+                    <p>
+                        Hepatosit menghasilkan empedu yang mengandung
+                        garam empedu, bilirubin, kolesterol, dan
+                        komponen lainnya.
+                    </p>
+                </div>
+            </article>
+
+            <article class="process-item">
+                <span class="process-number">02</span>
+                <div>
+                    <h3>Saluran empedu</h3>
+                    <p>
+                        Empedu dialirkan melalui kanalikuli empedu,
+                        kemudian menuju saluran empedu yang lebih besar.
+                    </p>
+                </div>
+            </article>
+
+            <article class="process-item">
+                <span class="process-number">03</span>
+                <div>
+                    <h3>Penyimpanan di kantung empedu</h3>
+                    <p>
+                        Sebagian empedu disimpan dan dipekatkan
+                        di dalam kantung empedu ketika tidak
+                        sedang dibutuhkan untuk pencernaan.
+                    </p>
+                </div>
+            </article>
+
+            <article class="process-item">
+                <span class="process-number">04</span>
+                <div>
+                    <h3>Menuju duodenum</h3>
+                    <p>
+                        Saat makanan berlemak masuk ke usus halus,
+                        empedu dialirkan ke duodenum untuk membantu
+                        emulsifikasi lemak.
+                    </p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+
+    <!-- LIVER DISORDERS -->
+    <section class="liver-section">
+        <div class="section-heading">
+            <p class="eyebrow">07 · GANGGUAN HATI</p>
+            <h2>Ketika Hati <span>Mengalami Gangguan</span></h2>
+            <p>
+                Kerusakan atau peradangan hati dapat memengaruhi
+                berbagai fungsi penting tubuh.
+            </p>
+        </div>
+
+        <div class="topic-grid">
+            <article class="topic-card pastel-pink">
+                <h3>Hepatitis</h3>
+                <p>
+                    Peradangan hati yang dapat disebabkan oleh
+                    infeksi virus, alkohol, obat tertentu,
+                    atau kondisi autoimun.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-yellow">
+                <h3>Perlemakan hati</h3>
+                <p>
+                    Kondisi penumpukan lemak berlebih di dalam
+                    sel hati. Pada sebagian orang, kondisi ini
+                    dapat berkembang menjadi peradangan dan fibrosis.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-purple">
+                <h3>Sirosis</h3>
+                <p>
+                    Kondisi kerusakan hati kronis yang ditandai
+                    pembentukan jaringan parut sehingga struktur
+                    dan fungsi hati terganggu.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-blue">
+                <h3>Kanker hati</h3>
+                <p>
+                    Pertumbuhan sel ganas pada jaringan hati.
+                    Salah satu jenis yang paling umum adalah
+                    karsinoma hepatoseluler.
+                </p>
+            </article>
+        </div>
+    </section>
+
+
+    <!-- LIVER HEALTH -->
+    <section class="liver-section">
+        <div class="section-heading">
+            <p class="eyebrow">08 · MENJAGA KESEHATAN</p>
+            <h2>Menjaga <span>Kesehatan Hati</span></h2>
+        </div>
+
+        <div class="health-card">
+            <ul>
+                <li>Mengonsumsi makanan bergizi seimbang.</li>
+                <li>Melakukan aktivitas fisik secara teratur.</li>
+                <li>Menghindari konsumsi alkohol.</li>
+                <li>Menggunakan obat sesuai petunjuk tenaga kesehatan.</li>
+                <li>Melakukan vaksinasi hepatitis sesuai rekomendasi.</li>
+                <li>Menjaga kebersihan dan menghindari faktor risiko penularan hepatitis.</li>
+            </ul>
+        </div>
+    </section>
+
+
+    <!-- QUIZ -->
+    <section class="liver-section quiz-section">
+        <div class="section-heading">
+            <p class="eyebrow">09 · UJI PEMAHAMAN</p>
+            <h2>Kuis <span>Hati</span></h2>
+            <p>
+                Jawab pertanyaan berikut untuk menguji pemahamanmu
+                mengenai struktur dan fungsi hati.
+            </p>
+        </div>
+
+        <div class="quiz-panel">
+            <form id="liverQuiz">
+
+                <div class="question" data-question="q1">
+                    <h3>1. Apa nama sel utama yang menjalankan sebagian besar fungsi metabolisme hati?</h3>
+                    <label><input type="radio" name="q1" value="a"> Sel Kupffer</label>
+                    <label><input type="radio" name="q1" value="b"> Hepatosit</label>
+                    <label><input type="radio" name="q1" value="c"> Sel darah merah</label>
+                </div>
+
+                <div class="question" data-question="q2">
+                    <h3>2. Pembuluh darah manakah yang membawa darah kaya nutrisi dari saluran pencernaan menuju hati?</h3>
+                    <label><input type="radio" name="q2" value="a"> Vena porta hepatika</label>
+                    <label><input type="radio" name="q2" value="b"> Vena hepatika</label>
+                    <label><input type="radio" name="q2" value="c"> Arteri pulmonalis</label>
+                </div>
+
+                <div class="question" data-question="q3">
+                    <h3>3. Apa fungsi utama kantung empedu?</h3>
+                    <label><input type="radio" name="q3" value="a"> Menghasilkan insulin</label>
+                    <label><input type="radio" name="q3" value="b"> Menyaring darah</label>
+                    <label><input type="radio" name="q3" value="c"> Menyimpan dan memekatkan empedu</label>
+                </div>
+
+                <div class="question" data-question="q4">
+                    <h3>4. Struktur apakah yang berada di tengah lobulus hepatik?</h3>
+                    <label><input type="radio" name="q4" value="a"> Vena sentral</label>
+                    <label><input type="radio" name="q4" value="b"> Kantung empedu</label>
+                    <label><input type="radio" name="q4" value="c"> Arteri pulmonalis</label>
+                </div>
+
+                <div class="question" data-question="q5">
+                    <h3>5. Apa peran empedu dalam proses pencernaan?</h3>
+                    <label><input type="radio" name="q5" value="a"> Memecah protein menjadi asam amino</label>
+                    <label><input type="radio" name="q5" value="b"> Membantu emulsifikasi lemak</label>
+                    <label><input type="radio" name="q5" value="c"> Mengubah glukosa menjadi glikogen</label>
+                </div>
+
+                <div class="question" data-question="q6">
+                    <h3>6. Sel Kupffer memiliki fungsi utama untuk...</h3>
+                    <label><input type="radio" name="q6" value="a"> Menghasilkan empedu</label>
+                    <label><input type="radio" name="q6" value="b"> Menyimpan glikogen</label>
+                    <label><input type="radio" name="q6" value="c"> Membantu membersihkan partikel dan mikroorganisme dari darah</label>
+                </div>
+
+                <button type="submit" class="quiz-button">
+                    KIRIM JAWABAN
+                </button>
+
+                <div id="liverQuizResult"
+                     class="quiz-result"
+                     aria-live="polite">
+                </div>
+
+            </form>
+        </div>
+    </section>
+
+
+    <!-- REFERENCES -->
+    <section class="liver-section references-section">
+        <div class="section-heading">
+            <p class="eyebrow">10 · SUMBER PEMBELAJARAN</p>
+            <h2>Daftar <span>Pustaka</span></h2>
+        </div>
+
+        <div class="references-card">
+            <ol>
+                <li>
+                    Hall, J. E. (2021).
+                    <i>Guyton and Hall Textbook of Medical Physiology</i>
+                    (14th ed.). Elsevier.
+                </li>
+                <li>
+                    Tortora, G. J., & Derrickson, B. (2017).
+                    <i>Principles of Anatomy and Physiology</i>
+                    (15th ed.). Wiley.
+                </li>
+                <li>
+                    Mescher, A. L. (2021).
+                    <i>Junqueira's Basic Histology: Text and Atlas</i>
+                    (16th ed.). McGraw Hill.
+                </li>
+                <li>
+                    National Institute of Diabetes and Digestive and
+                    Kidney Diseases (NIDDK).
+                    <i>Your Liver & How It Works.</i>
+                </li>
+            </ol>
+
+            <p class="reference-note">
+                Materi disusun untuk tujuan pembelajaran anatomi
+                dan fisiologi manusia.
+            </p>
+        </div>
+    </section>
+
+</main>
+
+
+<footer class="liver-footer">
+    HOLOLEARN · EXPLORE THE SCIENCE BEHIND YOURSELF
+</footer>
+
+<script src="{{ url_for('static', filename='js/liver.js') }}"></script>
+
+</body>
+</html>

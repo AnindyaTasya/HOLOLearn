@@ -1,0 +1,583 @@
+
+/* =========================================
+   HOLOLEARN HOMEPAGE DESIGN
+========================================= */
+
+:root {
+    --pink: #ff8bd4;
+    --purple: #bd9aff;
+    --cyan: #8cecff;
+    --mint: #a6ffd5;
+    --yellow: #fff0a1;
+    --white: #ffffff;
+    --background: #03030b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+.holo-home {
+    background: var(--background);
+    min-height: 100vh;
+    font-family: "Anallop", sans-serif;
+    overflow: hidden;
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.main-navigation {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10;
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--mint);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #d2c9e4;
+    font-size: 12px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--pink);
+}
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero-section {
+    min-height: 100vh;
+    position: relative;
+    padding: 115px 20px 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    isolation: isolate;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 55%,
+            rgba(115, 70, 160, .18),
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 50% 90%,
+            rgba(40, 130, 150, .10),
+            transparent 50%
+        ),
+        #03030b;
+}
+
+
+/* =========================================
+   STARS
+========================================= */
+
+.star-layer {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 25% 75%, #c7eaff 98%, transparent),
+        radial-gradient(2px 2px at 40% 35%, #fff 98%, transparent),
+        radial-gradient(2px 2px at 60% 80%, #ffb8e8 98%, transparent),
+        radial-gradient(1px 1px at 75% 15%, #fff 98%, transparent),
+        radial-gradient(2px 2px at 90% 55%, #c9a5ff 98%, transparent),
+        radial-gradient(1px 1px at 15% 60%, #fff 98%, transparent),
+        radial-gradient(2px 2px at 80% 90%, #fff0a1 98%, transparent);
+
+    background-size: 320px 320px;
+
+    animation: twinkleStars 4s ease-in-out infinite alternate;
+}
+
+@keyframes twinkleStars {
+    0% {
+        opacity: .25;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+.galaxy-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    left: 50%;
+    top: 30%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(120, 76, 170, .13),
+        rgba(50, 150, 170, .06) 45%,
+        transparent 70%
+    );
+
+    filter: blur(40px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+
+/* =========================================
+   HERO TITLE
+========================================= */
+
+.hero-heading {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-eyebrow {
+    color: var(--mint);
+    font-size: 11px;
+    letter-spacing: 5px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.rainbow-title {
+    font-family: "Rabbitz", sans-serif;
+    font-size: clamp(43px, 7vw, 78px);
+    line-height: 1.05;
+    font-weight: normal;
+
+    background: linear-gradient(
+        90deg,
+        #ff8bd4,
+        #bd9aff,
+        #8cecff,
+        #a6ffd5,
+        #fff0a1,
+        #ff8bd4
+    );
+
+    background-size: 300% auto;
+
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    animation: rainbowFlow 7s linear infinite;
+
+    filter: drop-shadow(
+        0 0 15px rgba(190, 138, 255, .3)
+    );
+}
+
+@keyframes rainbowFlow {
+    to {
+        background-position: 300% center;
+    }
+}
+
+.hero-subtitle {
+    color: #d4cce9;
+    font-size: 15px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    margin-top: 22px;
+}
+
+
+/* =========================================
+   HUMAN 3D STAGE
+========================================= */
+
+.human-stage {
+    width: min(100%, 650px);
+    height: min(58vh, 600px);
+    min-height: 390px;
+
+    position: relative;
+    margin: 10px auto 0;
+}
+
+#human-3d {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+}
+
+#human-3d canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    outline: none;
+}
+
+.human-aura {
+    position: absolute;
+    width: 70%;
+    height: 80%;
+    left: 15%;
+    top: 10%;
+
+    background: radial-gradient(
+        ellipse,
+        rgba(190, 130, 210, .10),
+        rgba(70, 150, 170, .05) 50%,
+        transparent 75%
+    );
+
+    filter: blur(35px);
+    pointer-events: none;
+}
+
+.human-caption {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #b7adc9;
+    margin-bottom: 18px;
+}
+
+.hero-caption {
+    color: var(--mint);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 12px;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.next-button,
+.learning-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+
+    padding: 15px 34px;
+
+    border: 1px solid var(--purple);
+    border-radius: 40px;
+
+    background: linear-gradient(
+        110deg,
+        rgba(157, 92, 210, .20),
+        rgba(47, 179, 190, .14)
+    );
+
+    color: white;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-decoration: none;
+
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.next-button:hover,
+.learning-button:hover {
+    transform: translateY(-4px);
+    border-color: var(--mint);
+
+    box-shadow:
+        0 0 20px rgba(190, 138, 255, .3);
+}
+
+.next-button span,
+.learning-button span {
+    font-size: 20px;
+}
+
+.scroll-hint {
+    color: #756d8c;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 20px;
+}
+
+
+/* =========================================
+   LEARNING SECTION
+========================================= */
+
+.learn-section {
+    position: relative;
+    min-height: 100vh;
+    padding: 100px 7% 85px;
+    background: #05050e;
+    isolation: isolate;
+}
+
+.learn-background {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(110, 60, 160, .20),
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 100% 100%,
+            rgba(30, 130, 150, .08),
+            transparent 50%
+        );
+}
+
+.learn-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 55px;
+}
+
+.learn-heading h2 {
+    font-family: "Rabbitz", sans-serif;
+    font-size: clamp(35px, 5vw, 58px);
+    color: white;
+    margin: 12px 0;
+}
+
+.learn-heading h2 span {
+    color: var(--pink);
+}
+
+.learn-heading > p:last-child {
+    color: #bdb5d1;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   ORGAN GRID
+========================================= */
+
+.organ-grid {
+    width: min(100%, 1100px);
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.organ-card {
+    min-width: 0;
+    position: relative;
+    padding: 17px;
+
+    border: 1px solid rgba(191, 157, 255, .20);
+    border-radius: 22px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(34, 27, 55, .85),
+        rgba(9, 13, 27, .95)
+    );
+
+    transition: .3s ease;
+}
+
+.organ-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--pink);
+
+    box-shadow:
+        0 12px 35px rgba(164, 100, 211, .15);
+}
+
+.organ-model {
+    width: 100%;
+    height: 195px;
+}
+
+.organ-card model-viewer {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    background: transparent;
+    --poster-color: transparent;
+}
+
+.organ-number {
+    color: var(--mint);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.organ-card h3 {
+    color: var(--pink);
+    font-size: 17px;
+    letter-spacing: 2px;
+    margin: 8px 0;
+}
+
+.organ-card p {
+    color: #c3bdd2;
+    font-size: 13px;
+    line-height: 1.8;
+    min-height: 75px;
+}
+
+
+/* =========================================
+   LEARNING FOOTER
+========================================= */
+
+.learn-footer {
+    text-align: center;
+    margin-top: 60px;
+}
+
+.learn-footer > p {
+    color: #a9a0c6;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.learning-button {
+    margin: auto;
+}
+
+.back-to-home {
+    display: block;
+    margin-top: 28px;
+    color: #a99bc4;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.back-to-home:hover {
+    color: var(--pink);
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 750px) {
+
+    .main-navigation {
+        padding: 18px 5%;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .hero-section {
+        padding-top: 100px;
+    }
+
+    .human-stage {
+        height: 55vh;
+        min-height: 350px;
+    }
+
+    .organ-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .organ-card {
+        padding: 12px;
+    }
+
+    .organ-model {
+        height: 155px;
+    }
+
+    .learn-section {
+        padding: 75px 16px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .main-navigation {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .hero-section {
+        padding-top: 130px;
+    }
+
+    .hero-eyebrow {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .hero-subtitle {
+        font-size: 12px;
+    }
+
+    .organ-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .organ-model {
+        height: 190px;
+    }
+}

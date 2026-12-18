@@ -1,0 +1,538 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Learning Center | HoloLearn</title>
+
+    <!-- GOOGLE FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- LEARNING CENTER CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/learning.css') }}"
+    >
+
+    <!-- QUIZ CENTER CSS -->
+    <style>
+        /* =====================================
+           QUIZ CENTER SECTION
+        ===================================== */
+
+        .quiz-center-section {
+            width: 100%;
+            padding: 35px 20px 80px;
+            text-align: center;
+        }
+
+        .quiz-center-container {
+            position: relative;
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 55px 35px;
+
+            overflow: hidden;
+
+            border: 1px solid rgba(197, 140, 255, 0.45);
+            border-radius: 25px;
+
+            background:
+                radial-gradient(
+                    circle at 90% 10%,
+                    rgba(197, 140, 255, 0.17),
+                    transparent 40%
+                ),
+                radial-gradient(
+                    circle at 5% 100%,
+                    rgba(245, 154, 187, 0.12),
+                    transparent 40%
+                ),
+                #14121d;
+
+            box-shadow:
+                0 0 35px rgba(197, 140, 255, 0.07);
+        }
+
+        .quiz-eyebrow {
+            color: #b9f1df;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 17px;
+        }
+
+        .quiz-center-container h2 {
+            color: #ffffff;
+            font-size: clamp(26px, 4vw, 38px);
+            font-weight: 800;
+            line-height: 1.35;
+            margin: 0 0 18px;
+        }
+
+        .quiz-center-container h2 span {
+            color: #f59abb;
+        }
+
+        .quiz-description {
+            max-width: 650px;
+            margin: 0 auto 28px;
+            color: #c2bdcc;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .quiz-button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+
+            padding: 15px 30px;
+
+            border-radius: 12px;
+            background: #f59abb;
+
+            color: #17101b;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-decoration: none;
+
+            transition: all 0.25s ease;
+        }
+
+        .quiz-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 25px rgba(245, 154, 187, 0.35);
+        }
+
+        .quiz-information {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .quiz-information span {
+            padding: 9px 13px;
+
+            border: 1px solid #40364c;
+            border-radius: 9px;
+
+            color: #d5ccdf;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 600px) {
+            .quiz-center-section {
+                padding: 25px 15px 55px;
+            }
+
+            .quiz-center-container {
+                padding: 38px 20px;
+            }
+
+            .quiz-information {
+                gap: 8px;
+            }
+        }
+    </style>
+
+    <!-- 3D MODEL VIEWER -->
+    <script
+        type="module"
+        src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js">
+    </script>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="learning-navbar">
+
+        <a href="/" class="navbar-logo">
+            HOLOLEARN
+        </a>
+
+        <nav class="navbar-menu">
+            <a href="/">Home</a>
+            <a href="/learning" class="active">Learning Center</a>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="learning-hero">
+
+            <p class="learning-eyebrow">
+                EXPLORE · DISCOVER · UNDERSTAND
+            </p>
+
+            <h1>
+                LEARNING <span>CENTER</span>
+            </h1>
+
+            <p class="learning-intro">
+                Kenali tubuh manusia lebih dekat melalui perjalanan
+                mempelajari organ, struktur, dan fungsi tubuh.
+            </p>
+
+        </section>
+
+
+        <!-- ORGAN SECTION -->
+        <section class="learning-content">
+
+            <div class="learning-section-heading">
+
+                <p class="learning-eyebrow">
+                    HUMAN ANATOMY
+                </p>
+
+                <h2>
+                    Explore the <span>Human Body</span>
+                </h2>
+
+                <p>
+                    Pilih organ yang ingin kamu pelajari dan temukan
+                    bagaimana setiap bagian tubuh bekerja.
+                </p>
+
+            </div>
+
+
+            <!-- ORGAN CARDS -->
+            <div class="learning-organ-grid">
+
+
+                <!-- 01 BRAIN -->
+                <a
+                    href="{{ url_for('brain_learning') }}"
+                    class="learning-organ-card brain-card"
+                >
+
+                    <div class="learning-organ-image">
+
+                        <model-viewer
+                            src="{{ url_for('static', filename='models/learning/brain.glb') }}"
+                            camera-controls
+                            auto-rotate
+                            rotation-per-second="15deg"
+                            interaction-prompt="none"
+                            shadow-intensity="1"
+                            alt="Model tiga dimensi otak manusia">
+                        </model-viewer>
+
+                    </div>
+
+                    <span class="card-number">
+                        01 / NERVOUS SYSTEM
+                    </span>
+
+                    <h3>THE BRAIN</h3>
+
+                    <p>
+                        Pelajari pusat kendali tubuh yang berperan
+                        dalam ingatan, emosi, gerakan, dan indra.
+                    </p>
+
+                    <span class="explore-link">
+                        PELAJARI OTAK →
+                    </span>
+
+                </a>
+
+
+                <!-- 02 HEART -->
+                <a
+                    href="{{ url_for('heart_learning') }}"
+                    class="learning-organ-card heart-card"
+                >
+
+                    <div class="learning-organ-image">
+
+                        <model-viewer
+                            src="{{ url_for('static', filename='models/learning/heart.glb') }}"
+                            camera-controls
+                            auto-rotate
+                            rotation-per-second="15deg"
+                            interaction-prompt="none"
+                            shadow-intensity="1"
+                            alt="Model tiga dimensi jantung manusia">
+                        </model-viewer>
+
+                    </div>
+
+                    <span class="card-number">
+                        02 / CIRCULATORY SYSTEM
+                    </span>
+
+                    <h3>THE HEART</h3>
+
+                    <p>
+                        Kenali organ yang memompa darah dan menjaga
+                        sirkulasi ke seluruh tubuh.
+                    </p>
+
+                    <span class="explore-link">
+                        PELAJARI JANTUNG →
+                    </span>
+
+                </a>
+
+
+                <!-- 03 LUNGS -->
+                <a
+                    href="{{ url_for('lungs_learning') }}"
+                    class="learning-organ-card lungs-card"
+                >
+
+                    <div class="learning-organ-image">
+
+                        <model-viewer
+                            src="{{ url_for('static', filename='models/learning/lungs.glb') }}"
+                            camera-controls
+                            auto-rotate
+                            rotation-per-second="15deg"
+                            interaction-prompt="none"
+                            shadow-intensity="1"
+                            alt="Model tiga dimensi paru-paru manusia">
+                        </model-viewer>
+
+                    </div>
+
+                    <span class="card-number">
+                        03 / RESPIRATORY SYSTEM
+                    </span>
+
+                    <h3>THE LUNGS</h3>
+
+                    <p>
+                        Pelajari proses pernapasan dan pertukaran
+                        oksigen serta karbon dioksida.
+                    </p>
+
+                    <span class="explore-link">
+                        PELAJARI PARU-PARU →
+                    </span>
+
+                </a>
+
+
+                <!-- 04 LIVER -->
+                <a
+                    href="{{ url_for('liver_learning') }}"
+                    class="learning-organ-card liver-card"
+                >
+
+                    <div class="learning-organ-image">
+
+                        <model-viewer
+                            src="{{ url_for('static', filename='models/learning/liver.glb') }}"
+                            camera-controls
+                            auto-rotate
+                            rotation-per-second="15deg"
+                            interaction-prompt="none"
+                            shadow-intensity="1"
+                            alt="Model tiga dimensi hati manusia">
+                        </model-viewer>
+
+                    </div>
+
+                    <span class="card-number">
+                        04 / DIGESTIVE SYSTEM
+                    </span>
+
+                    <h3>THE LIVER</h3>
+
+                    <p>
+                        Temukan peran hati dalam metabolisme,
+                        penyimpanan nutrisi, dan detoksifikasi.
+                    </p>
+
+                    <span class="explore-link">
+                        PELAJARI HATI →
+                    </span>
+
+                </a>
+
+
+                <!-- 05 STOMACH -->
+                <a
+                    href="{{ url_for('stomach_learning') }}"
+                    class="learning-organ-card stomach-card"
+                >
+
+                    <div class="learning-organ-image">
+
+                        <model-viewer
+                            src="{{ url_for('static', filename='models/learning/stomach.glb') }}"
+                            camera-controls
+                            auto-rotate
+                            rotation-per-second="15deg"
+                            interaction-prompt="none"
+                            shadow-intensity="1"
+                            alt="Model tiga dimensi lambung manusia">
+                        </model-viewer>
+
+                    </div>
+
+                    <span class="card-number">
+                        05 / DIGESTIVE SYSTEM
+                    </span>
+
+                    <h3>THE STOMACH</h3>
+
+                    <p>
+                        Pelajari bagaimana lambung mengolah makanan
+                        melalui proses pencernaan.
+                    </p>
+
+                    <span class="explore-link">
+                        PELAJARI LAMBUNG →
+                    </span>
+
+                </a>
+
+
+                <!-- 06 KIDNEYS -->
+                <a
+                    href="{{ url_for('kidney_learning') }}"
+                    class="learning-organ-card kidney-card"
+                >
+
+                    <div class="learning-organ-image">
+
+                        <model-viewer
+                            src="{{ url_for('static', filename='models/learning/kidney.glb') }}"
+                            camera-controls
+                            auto-rotate
+                            rotation-per-second="15deg"
+                            interaction-prompt="none"
+                            shadow-intensity="1"
+                            alt="Model tiga dimensi ginjal manusia">
+                        </model-viewer>
+
+                    </div>
+
+                    <span class="card-number">
+                        06 / URINARY SYSTEM
+                    </span>
+
+                    <h3>THE KIDNEYS</h3>
+
+                    <p>
+                        Kenali fungsi ginjal dalam menyaring darah,
+                        mengatur cairan, dan membentuk urine.
+                    </p>
+
+                    <span class="explore-link">
+                        PELAJARI GINJAL →
+                    </span>
+
+                </a>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             QUIZ CENTER SECTION
+             POSITION: AFTER SIX ORGAN CARDS
+        ================================== -->
+
+        <section class="quiz-center-section">
+
+            <div class="quiz-center-container">
+
+                <p class="quiz-eyebrow">
+                    TEST YOUR KNOWLEDGE
+                </p>
+
+                <h2>
+                    Ready to <span>Challenge Yourself?</span>
+                </h2>
+
+                <p class="quiz-description">
+                    You've explored the six major organs of the human body.
+                    Now it's time to test what you've learned!
+
+                    Complete 20 questions, discover your understanding,
+                    and receive personalized learning recommendations
+                    through HOLOLearn's Fuzzy Logic system.
+                </p>
+
+                <a href="/quiz" class="quiz-button">
+                    START QUIZ →
+                </a>
+
+                <div class="quiz-information">
+
+                    <span>20 QUESTIONS</span>
+
+                    <span>25 MINUTES</span>
+
+                    <span>6 HUMAN ORGANS</span>
+
+                    <span>FUZZY LEARNING ANALYSIS</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BOTTOM SECTION -->
+        <section class="learning-bottom">
+
+            <p class="learning-eyebrow">
+                YOUR LEARNING JOURNEY
+            </p>
+
+            <h2>
+                Understand Your Body,
+                <span>One Organ at a Time.</span>
+            </h2>
+
+            <p>
+                Setiap organ memiliki peran penting.
+                Mulailah menjelajahi tubuh manusia dan pahami
+                bagaimana semuanya saling terhubung.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="learning-footer">
+
+        <p>
+            HOLOLEARN · EXPLORE THE SCIENCE BEHIND YOURSELF
+        </p>
+
+    </footer>
+
+</body>
+</html>

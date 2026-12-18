@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Learning Recommendation | HOLOLearn</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 18px;
+            background: #080810;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .panel {
+            padding: 25px;
+            margin: 20px 0;
+            border: 1px solid #373047;
+            border-radius: 18px;
+            background: #14121d;
+        }
+
+        .item {
+            padding: 17px;
+            margin: 13px 0;
+            background: #211b2c;
+            border-radius: 12px;
+        }
+
+        .muted {
+            color: #aaa5b7;
+        }
+
+        .bar {
+            height: 8px;
+            background: #30283d;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: #c58cff;
+            border-radius: 10px;
+            width: 0%;
+        }
+
+        .score {
+            font-size: 46px;
+            font-weight: 800;
+            color: #d7a5ff;
+        }
+
+        .mastery {
+            display: inline-block;
+            padding: 8px 14px;
+            background: #30233d;
+            color: #e5baff;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        a {
+            color: #d7a5ff;
+            text-decoration: none;
+        }
+
+        @media(max-width: 520px) {
+            .panel {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="/">← Home</a>
+
+    <h1>Learning Recommendations</h1>
+
+    <p class="muted">
+        Student: {{ student_name }}
+    </p>
+
+
+    <!-- LATEST PERFORMANCE -->
+
+    <div class="panel">
+
+        <h2>Latest Performance</h2>
+
+        <div class="score">
+            {{ latest.accuracy|round|int }}%
+        </div>
+
+        <p>
+            Tingkat penguasaan:
+        </p>
+
+        <div class="mastery">
+            {{ latest.mastery_level }}
+        </div>
+
+        <p class="muted">
+            Berdasarkan percobaan #{{ latest.id }}
+        </p>
+
+    </div>
+
+
+    <!-- ORGAN PERFORMANCE -->
+
+    <div class="panel">
+
+        <h2>Organ Performance</h2>
+
+        {% for organ, data in organ_results.items() %}
+
+            <p>
+                <strong>{{ organ|capitalize }}</strong>
+
+                <span class="muted">
+                    {{ data.accuracy|round|int }}%
+                </span>
+            </p>
+
+            <div class="bar">
+
+                <div
+                    class="bar-fill"
+                    data-progress="{{ data.accuracy }}"
+                ></div>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- LEARNING RECOMMENDATIONS -->
+
+    <div class="panel">
+
+        <h2>Recommended Topics</h2>
+
+        {% if recommendations %}
+
+            {% for item in recommendations %}
+
+                <div class="item">
+
+                    <strong>
+                        {{ item.organ|capitalize }}
+                    </strong>
+
+                    <p class="muted">
+                        Akurasi:
+                        {{ item.accuracy|round|int }}%
+                    </p>
+
+                    <p>
+                        {{ item.recommendation }}
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>
+                Belum ditemukan organ dengan akurasi di bawah 70%.
+                Terus pertahankan hasil belajarmu!
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <a href="{{ url_for('player_history', name=student_name) }}">
+        ← Back to Player History
+    </a>
+
+</div>
+
+
+<script>
+    // PERFORMANCE BARS
+
+    document.querySelectorAll(".bar-fill").forEach(function(bar) {
+
+        const progress = Number(bar.dataset.progress);
+
+        bar.style.width =
+            Math.max(0, Math.min(100, progress)) + "%";
+
+    });
+</script>
+
+</body>
+</html>

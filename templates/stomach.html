@@ -1,0 +1,502 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Stomach | HOLOLearn</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/stomach.css') }}">
+
+    <script type="module"
+        src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js">
+    </script>
+</head>
+
+<body>
+
+<header class="stomach-header">
+    <a href="{{ url_for('learning_center') }}" class="back-link">
+        ← Kembali ke Learning Center
+    </a>
+    <span class="header-label">HOLOLEARN · DIGESTIVE SYSTEM</span>
+</header>
+
+<main class="stomach-container">
+
+    <!-- HERO -->
+    <section class="hero-section">
+        <p class="eyebrow">LEARNING MODULE 04 · DIGESTIVE SYSTEM</p>
+        <h1>The <span>Stomach</span></h1>
+        <p class="hero-description">
+            Mengenal lambung, struktur anatominya, serta bagaimana organ ini
+            membantu tubuh mencerna makanan dan menyerap nutrisi.
+        </p>
+
+        <div class="model-panel">
+            <div class="model-heading">
+                <div>
+                    <p class="eyebrow">INTERACTIVE 3D MODEL</p>
+                    <h2>Kenali Bentuk Lambung</h2>
+                </div>
+                <span class="model-hint">Putar · Perbesar · Perkecil</span>
+            </div>
+
+            <model-viewer
+                src="{{ url_for('static', filename='models/learning/stomach.glb') }}"
+                alt="Model tiga dimensi lambung manusia"
+                camera-controls
+                auto-rotate
+                rotation-per-second="15deg"
+                interaction-prompt="none"
+                shadow-intensity="1"
+                exposure="1"
+                camera-orbit="0deg 75deg 105%">
+            </model-viewer>
+
+            <p class="model-caption">
+                Amati bentuk dan posisi lambung melalui model tiga dimensi.
+            </p>
+        </div>
+    </section>
+
+    <!-- 01 PENGENALAN -->
+    <section class="content-section">
+        <p class="eyebrow">01 · PENGENALAN</p>
+        <h2>Apa Itu Lambung?</h2>
+
+        <div class="info-grid">
+            <article class="topic-card pastel-pink">
+                <h3>Pengertian</h3>
+                <p>
+                    Lambung adalah organ berotot yang menjadi bagian dari
+                    sistem pencernaan. Lambung menerima makanan dari
+                    kerongkongan, menyimpannya sementara, lalu mengaduk
+                    dan mencampurnya dengan cairan lambung.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-blue">
+                <h3>Lokasi Lambung</h3>
+                <p>
+                    Lambung terletak di bagian atas rongga perut,
+                    terutama di sisi kiri, tepat di bawah diafragma
+                    dan sebagian terlindungi oleh tulang rusuk.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-yellow">
+                <h3>Bentuk dan Ukuran</h3>
+                <p>
+                    Lambung umumnya berbentuk seperti huruf J.
+                    Bentuk dan ukurannya dapat berubah sesuai posisi
+                    tubuh serta jumlah makanan di dalamnya.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-green">
+                <h3>Fungsi Utama</h3>
+                <p>
+                    Menampung makanan sementara, mengaduk makanan,
+                    memulai pencernaan protein, dan mengatur pengeluaran
+                    makanan menuju usus dua belas jari.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <!-- 02 ANATOMI -->
+    <section class="content-section">
+        <p class="eyebrow">02 · ANATOMI LAMBUNG</p>
+        <h2>Bagian-Bagian Lambung</h2>
+
+        <div class="image-layout">
+            <div class="image-card">
+                <img
+                    src="{{ url_for('static', filename='models/learning/anatomi luar lambung.jpg') }}"
+                    alt="Anatomi luar lambung manusia">
+            </div>
+
+            <article class="topic-card pastel-purple">
+                <h3>Struktur Anatomi</h3>
+                <p>
+                    Lambung memiliki beberapa bagian yang bekerja
+                    bersama dalam proses pencernaan.
+                </p>
+                <ul>
+                    <li><strong>Kardia:</strong> area masuknya makanan dari esofagus.</li>
+                    <li><strong>Fundus:</strong> bagian atas berbentuk kubah.</li>
+                    <li><strong>Korpus:</strong> bagian utama atau badan lambung.</li>
+                    <li><strong>Antrum pilorus:</strong> bagian bawah yang membantu mengaduk dan mendorong makanan.</li>
+                    <li><strong>Pilorus:</strong> bagian akhir yang mengatur keluarnya isi lambung menuju duodenum.</li>
+                </ul>
+            </article>
+        </div>
+
+        <div class="info-grid">
+            <article class="topic-card pastel-blue">
+                <h3>Kurvatura Mayor</h3>
+                <p>
+                    Lengkungan besar pada sisi luar lambung.
+                    Bagian ini menjadi tempat melekatnya
+                    omentum mayor.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-pink">
+                <h3>Kurvatura Minor</h3>
+                <p>
+                    Lengkungan kecil pada sisi dalam lambung.
+                    Bagian ini berhubungan dengan omentum minor.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <!-- 03 DINDING LAMBUNG -->
+    <section class="content-section">
+        <p class="eyebrow">03 · STRUKTUR JARINGAN</p>
+        <h2>Lapisan Dinding Lambung</h2>
+
+        <div class="image-layout">
+            <div class="image-card">
+                <img
+                    src="{{ url_for('static', filename='models/learning/lapisan dinding lambung.jpg') }}"
+                    alt="Lapisan dinding lambung">
+            </div>
+
+            <article class="topic-card pastel-yellow">
+                <h3>Empat Lapisan Utama</h3>
+                <p>
+                    Dinding lambung tersusun atas empat lapisan
+                    yang memiliki fungsi berbeda.
+                </p>
+                <ol>
+                    <li><strong>Mukosa:</strong> lapisan terdalam yang menghasilkan lendir, asam lambung, dan enzim pencernaan.</li>
+                    <li><strong>Submukosa:</strong> mengandung pembuluh darah, pembuluh limfa, dan jaringan saraf.</li>
+                    <li><strong>Muskularis:</strong> lapisan otot yang berkontraksi untuk mengaduk makanan.</li>
+                    <li><strong>Serosa:</strong> lapisan terluar yang membantu melindungi permukaan lambung.</li>
+                </ol>
+            </article>
+        </div>
+
+        <article class="topic-card pastel-green">
+            <h3>Mengapa Lambung Tidak Mencerna Dirinya Sendiri?</h3>
+            <p>
+                Lapisan mukosa menghasilkan lendir dan bikarbonat
+                yang membantu melindungi permukaan lambung dari
+                asam dan enzim pencernaan. Lapisan ini terus
+                diperbarui untuk mempertahankan perlindungannya.
+            </p>
+        </article>
+    </section>
+
+    <!-- 04 PENCERNAAN -->
+    <section class="content-section">
+        <p class="eyebrow">04 · PROSES PENCERNAAN</p>
+        <h2>Bagaimana Lambung Mencerna Makanan?</h2>
+
+        <div class="image-layout">
+            <div class="image-card">
+                <img
+                    src="{{ url_for('static', filename='models/learning/proses pencernaan.jpg') }}"
+                    alt="Proses pencernaan makanan di lambung">
+            </div>
+
+            <article class="topic-card pastel-pink">
+                <h3>Proses di Dalam Lambung</h3>
+                <p>
+                    Setelah ditelan, makanan melewati esofagus
+                    dan masuk ke lambung. Di dalam lambung,
+                    makanan mengalami pencernaan mekanis
+                    dan kimiawi.
+                </p>
+                <ul>
+                    <li>Otot lambung berkontraksi untuk mengaduk makanan.</li>
+                    <li>Asam klorida (HCl) menciptakan lingkungan asam.</li>
+                    <li>Pepsin membantu memecah protein menjadi fragmen lebih kecil.</li>
+                    <li>Makanan bercampur dengan cairan lambung membentuk kimus.</li>
+                </ul>
+            </article>
+        </div>
+
+        <div class="airflow">
+            <div class="air-step">Makanan masuk melalui esofagus</div>
+            <span>↓</span>
+            <div class="air-step">Makanan ditampung di lambung</div>
+            <span>↓</span>
+            <div class="air-step">Makanan diaduk oleh kontraksi otot</div>
+            <span>↓</span>
+            <div class="air-step">Makanan bercampur dengan cairan lambung</div>
+            <span>↓</span>
+            <div class="air-step">Terbentuk kimus (chyme)</div>
+            <span>↓</span>
+            <div class="air-step final-step">Kimus masuk ke duodenum</div>
+        </div>
+    </section>
+
+    <!-- 05 SEKRESI -->
+    <section class="content-section">
+        <p class="eyebrow">05 · PENGATURAN LAMBUNG</p>
+        <h2>Asam Lambung, Enzim, dan Hormon</h2>
+
+        <div class="info-grid">
+            <article class="topic-card pastel-blue">
+                <h3>Asam Klorida (HCl)</h3>
+                <p>
+                    Diproduksi oleh sel parietal. HCl membantu
+                    menciptakan suasana asam, mengaktifkan pepsinogen
+                    menjadi pepsin, dan membantu menghambat
+                    mikroorganisme yang masuk bersama makanan.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-yellow">
+                <h3>Pepsin</h3>
+                <p>
+                    Enzim yang berasal dari pepsinogen dan bekerja
+                    dalam kondisi asam. Pepsin memecah protein
+                    menjadi fragmen peptida yang lebih kecil.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-purple">
+                <h3>Gastrin</h3>
+                <p>
+                    Hormon yang terutama dihasilkan oleh sel G
+                    pada antrum lambung. Gastrin membantu
+                    merangsang sekresi asam lambung dan
+                    mendukung aktivitas motorik lambung.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-green">
+                <h3>Saraf Vagus</h3>
+                <p>
+                    Bagian dari sistem saraf parasimpatis yang
+                    membantu mengatur gerakan dan sekresi lambung.
+                    Aktivitasnya berperan dalam respons pencernaan.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <!-- 06 PEMBULUH DARAH -->
+    <section class="content-section">
+        <p class="eyebrow">06 · SISTEM PEREDARAN DARAH</p>
+        <h2>Suplai Darah Lambung</h2>
+
+        <div class="image-layout">
+            <div class="image-card">
+                <img
+                    src="{{ url_for('static', filename='models/learning/pembuluh darah lambung.jpg') }}"
+                    alt="Pembuluh darah lambung">
+            </div>
+
+            <article class="topic-card pastel-purple">
+                <h3>Arteri dan Vena</h3>
+                <p>
+                    Lambung memiliki suplai darah yang kaya.
+                    Pembuluh arteri utamanya berasal dari
+                    percabangan trunkus seliaka.
+                </p>
+                <ul>
+                    <li>Arteri gastrika kiri dan kanan.</li>
+                    <li>Arteri gastroepiploika kiri dan kanan.</li>
+                    <li>Arteri gastrika breves.</li>
+                </ul>
+                <p>
+                    Darah dari lambung kemudian dialirkan melalui
+                    vena-vena yang berhubungan dengan sistem vena porta hepatika.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <!-- 07 GANGGUAN -->
+    <section class="content-section">
+        <p class="eyebrow">07 · KESEHATAN LAMBUNG</p>
+        <h2>Gangguan pada Lambung</h2>
+
+        <div class="info-grid">
+            <article class="topic-card pastel-pink">
+                <h3>Gastritis</h3>
+                <p>
+                    Peradangan pada lapisan mukosa lambung.
+                    Dapat berkaitan dengan infeksi H. pylori,
+                    penggunaan obat antiinflamasi tertentu,
+                    atau faktor lainnya.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-blue">
+                <h3>Tukak Lambung</h3>
+                <p>
+                    Luka pada lapisan pelindung lambung.
+                    Salah satu penyebab utamanya adalah infeksi
+                    H. pylori dan penggunaan obat antiinflamasi
+                    nonsteroid (OAINS).
+                </p>
+            </article>
+
+            <article class="topic-card pastel-yellow">
+                <h3>Kanker Lambung</h3>
+                <p>
+                    Pertumbuhan sel abnormal pada jaringan lambung.
+                    Risiko dapat dipengaruhi oleh infeksi H. pylori,
+                    faktor genetik, dan faktor lingkungan.
+                </p>
+            </article>
+
+            <article class="topic-card pastel-purple">
+                <h3>GERD</h3>
+                <p>
+                    Kondisi ketika isi lambung berulang kali
+                    naik ke esofagus dan menimbulkan gejala
+                    seperti rasa panas di dada. GERD merupakan
+                    gangguan refluks gastroesofageal.
+                </p>
+            </article>
+        </div>
+
+        <article class="topic-card pastel-green">
+            <h3>Menjaga Kesehatan Lambung</h3>
+            <ul>
+                <li>Menerapkan pola makan yang seimbang.</li>
+                <li>Menghindari makanan yang memicu keluhan pribadi.</li>
+                <li>Menggunakan obat sesuai petunjuk tenaga kesehatan.</li>
+                <li>Menghindari rokok dan membatasi alkohol.</li>
+                <li>Memeriksakan diri jika keluhan pencernaan menetap.</li>
+            </ul>
+        </article>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="content-section quiz-section">
+        <p class="eyebrow">08 · UJI PEMAHAMAN</p>
+        <h2>Seberapa Jauh Kamu Memahami Lambung?</h2>
+        <p class="section-note">
+            Pilih satu jawaban untuk setiap pertanyaan.
+            Setelah mengirim jawaban, kamu akan melihat hasil
+            dan penjelasan setiap soal.
+        </p>
+
+        <form id="stomachQuiz">
+
+            <div class="question-card" data-answer="b">
+                <h3>1. Apa fungsi utama lambung dalam sistem pencernaan?</h3>
+                <label><input type="radio" name="q1" value="a"> Menyerap seluruh nutrisi makanan</label>
+                <label><input type="radio" name="q1" value="b"> Menampung, mengaduk, dan mencerna makanan</label>
+                <label><input type="radio" name="q1" value="c"> Menghasilkan empedu</label>
+                <label><input type="radio" name="q1" value="d"> Menyaring darah</label>
+                <p class="explanation">
+                    Lambung berfungsi menampung sementara, mengaduk,
+                    dan memulai pencernaan makanan, terutama protein.
+                    Sebagian besar penyerapan nutrisi berlangsung di usus halus.
+                </p>
+            </div>
+
+            <div class="question-card" data-answer="c">
+                <h3>2. Bagian lambung yang berbentuk kubah di bagian atas adalah ...</h3>
+                <label><input type="radio" name="q2" value="a"> Korpus</label>
+                <label><input type="radio" name="q2" value="b"> Pilorus</label>
+                <label><input type="radio" name="q2" value="c"> Fundus</label>
+                <label><input type="radio" name="q2" value="d"> Kardia</label>
+                <p class="explanation">
+                    Fundus merupakan bagian atas lambung yang
+                    berbentuk kubah dan berada di atas area kardia.
+                </p>
+            </div>
+
+            <div class="question-card" data-answer="a">
+                <h3>3. Lapisan lambung yang memiliki jaringan otot untuk mengaduk makanan adalah ...</h3>
+                <label><input type="radio" name="q3" value="a"> Muskularis</label>
+                <label><input type="radio" name="q3" value="b"> Serosa</label>
+                <label><input type="radio" name="q3" value="c"> Mukosa</label>
+                <label><input type="radio" name="q3" value="d"> Submukosa</label>
+                <p class="explanation">
+                    Lapisan muskularis mengandung lapisan otot
+                    yang berkontraksi untuk mengaduk dan mencampur
+                    makanan dengan cairan lambung.
+                </p>
+            </div>
+
+            <div class="question-card" data-answer="d">
+                <h3>4. Enzim yang berperan dalam pemecahan protein di lambung adalah ...</h3>
+                <label><input type="radio" name="q4" value="a"> Amilase</label>
+                <label><input type="radio" name="q4" value="b"> Lipase pankreas</label>
+                <label><input type="radio" name="q4" value="c"> Maltase</label>
+                <label><input type="radio" name="q4" value="d"> Pepsin</label>
+                <p class="explanation">
+                    Pepsin adalah enzim pencernaan protein yang
+                    bekerja dalam lingkungan asam di lambung.
+                </p>
+            </div>
+
+            <div class="question-card" data-answer="b">
+                <h3>5. Hasil campuran makanan dan cairan lambung disebut ...</h3>
+                <label><input type="radio" name="q5" value="a"> Bolus</label>
+                <label><input type="radio" name="q5" value="b"> Kimus</label>
+                <label><input type="radio" name="q5" value="c"> Empedu</label>
+                <label><input type="radio" name="q5" value="d"> Plasma</label>
+                <p class="explanation">
+                    Kimus atau chyme adalah campuran semi-cair
+                    dari makanan yang telah diaduk dan bercampur
+                    dengan sekresi lambung.
+                </p>
+            </div>
+
+            <div class="question-card" data-answer="c">
+                <h3>6. Hormon yang membantu merangsang sekresi asam lambung adalah ...</h3>
+                <label><input type="radio" name="q6" value="a"> Insulin</label>
+                <label><input type="radio" name="q6" value="b"> Melatonin</label>
+                <label><input type="radio" name="q6" value="c"> Gastrin</label>
+                <label><input type="radio" name="q6" value="d"> Adrenalin</label>
+                <p class="explanation">
+                    Gastrin merupakan hormon yang dihasilkan terutama
+                    oleh sel G pada antrum lambung dan membantu
+                    merangsang sekresi asam lambung.
+                </p>
+            </div>
+
+            <button type="submit" class="submit-quiz">
+                KIRIM JAWABAN
+            </button>
+
+            <div id="quizResult" class="quiz-result" aria-live="polite"></div>
+        </form>
+    </section>
+
+    <!-- REFERENCES -->
+    <section class="references-section">
+        <p class="eyebrow">REFERENSI</p>
+        <h2>Daftar Pustaka</h2>
+
+        <ol>
+            <li>
+                Ellis, H. (2011). Anatomy of the stomach.
+                <em>Surgery, 29</em>(11), 541–543.
+            </li>
+            <li>
+                Hall, J. E., & Hall, M. E. (2021).
+                <em>Guyton and Hall Textbook of Medical Physiology</em>
+                (14th ed.). Elsevier.
+            </li>
+            <li>
+                Tortora, G. J., & Derrickson, B. (2017).
+                <em>Principles of Anatomy and Physiology</em>
+                (15th ed.). Wiley.
+            </li>
+        </ol>
+    </section>
+
+</main>
+
+<footer class="stomach-footer">
+    HOLOLEARN · EXPLORE THE SCIENCE BEHIND YOURSELF
+</footer>
+
+<script src="{{ url_for('static', filename='js/stomach.js') }}"></script>
+
+</body>
+</html>
